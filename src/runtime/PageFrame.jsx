@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, useLocation } from "react-router-dom";
-import Footer from "../components/layout/Footer.jsx";
+import { SiteFooter } from "./SiteChrome.jsx";
 import { acquireStyles } from "./styles.js";
 import { runScripts } from "./scripts.js";
 
@@ -51,7 +51,7 @@ export default function PageFrame({ head, styles = [], scripts = [], children })
       {ready && isBlogPage ? (
         <div className="blog-page-frame">
           {children}
-          <Footer className="blog-page-shared-footer" />
+          <SiteFooter className="blog-page-shared-footer" />
         </div>
       ) : ready ? children : null}
       {ready && <BlogNavigationLinks />}

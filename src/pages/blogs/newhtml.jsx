@@ -7,7 +7,7 @@ const scripts = [{ src: "/script.js", names: {"fn":["showCourseList"],"vars":[],
 export default function Page() {
   return (
     <PageFrame
-      styles={styles}
+      styles={[...styles, { href: "/header-footer.css" }]}
       scripts={scripts}
       head={
         <>

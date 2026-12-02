@@ -668,11 +668,11 @@ export default function Page() {
             </div>
             {" "}
             <div className="member-one">
-              <img src="./img/saloni.jpeg" alt="" />
+              <img src="./img/sandeep-meena.jpeg" alt="" />
               {" "}
               <ul>
                 <li>
-                  Ms. Saloni Gurjar
+                  Mr. Sandeep Meena
                 </li>
                 {" "}
                 <li>
@@ -696,72 +696,86 @@ export default function Page() {
             </div>
             {" "}
             <div className="member-one">
-              <img src="./img/vani_jain.jpeg" alt="" />
+              <img src="./img/stuti.jpeg" alt="" />
               {" "}
               <ul>
                 <li>
-                  {"Ms. Vani Jain "}
+                  {"Ms. Stuti Rajoriya "}
                 </li>
                 {" "}
                 <li>
-                  Junior HR Career Counselor
+                  {"Digital Marketing Executive "}
                 </li>
               </ul>
             </div>
             {" "}
             <div className="member-two">
-              <img src="./img/Pratham Singh Pawar.jpeg" alt="" />
+              <img src="./img/pooja.jpeg" alt="" />
               {" "}
               <ul>
                 <li>
-                  Mr. Pratham Singh Pawar
+                  Ms. Pooja tripathi
                 </li>
                 {" "}
                 <li>
-                  {"Graphic Designer & Video Editor"}
+                  {"SEO Intern"}
                 </li>
               </ul>
             </div>
             {" "}
             <div className="member-one">
-              <img src={"./img/ranu-ma'am.jpeg"} alt="" />
+              <img src={"./img/vishal.jpeg"} alt="" />
               {" "}
               <ul>
                 <li>
-                  {"Ms. Ranu Namdev "}
+                  {"Mr. Vishal  Patidar"}
                 </li>
                 {" "}
                 <li>
-                  {" HR Intern "}
+                  {" Werdpress Developer"}
                 </li>
               </ul>
             </div>
             {" "}
             {" "}
-            <div className="member-one">
-              <img src={"./img/saloni-ma'am.jpeg"} alt="" />
+             <div className="member-one">
+              <img src={"./img/anshika.jpeg"} alt="" />
               {" "}
               <ul>
                 <li>
-                  Ms. Saloni Jaiswal
+                  {"Ms. Anshika Jain "}
                 </li>
                 {" "}
                 <li>
-                  Digital Marketing Intern
+                  {" AI Engineer Intern "}
+                </li>
+              </ul>
+            </div>
+            <div className="member-one">
+              
+              <img src={"./img/anjali.PNG"} alt="" />
+              {" "}
+              <ul>
+                <li>
+                  Ms. Anjali 
+                </li>
+                {" "}
+                <li>
+                  SEO Intern
                 </li>
               </ul>
             </div>
             {" "}
             <div className="member-two">
-              <img src="./img/Sam.png" alt="" />
+              <img src="./img/nikita.jpeg" alt="" />
               {" "}
               <ul>
                 <li>
-                  Ms. Sam Kingrani
+                  Ms. Nikita Pal
                 </li>
                 {" "}
                 <li>
-                  Digital Marketing Intern
+                 SEO Intern
                 </li>
               </ul>
             </div>

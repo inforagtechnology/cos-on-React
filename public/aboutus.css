@@ -904,12 +904,17 @@ nav {
 .partfour-para {
     font-size: 16px;
     font-weight: 500;
-    padding: 10px 0px 10px 0px;
-    /* Adjusted padding */
+    padding: 16px 18px;
     text-align: justify;
     line-height: 1.5;
     color: white;
     font-family: sans-serif;
+    background: linear-gradient(135deg, rgba(249, 115, 22, 0.18), rgba(30, 41, 59, 0.88));
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-left: 3px solid #f97316;
+    border-radius: 12px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+    box-sizing: border-box;
 }
 
 /* ------------------------------------------- */
@@ -961,7 +966,7 @@ nav {
     .partfour-para {
         font-size: 20px;
         font-weight: 500;
-        padding: 10px 0px 10px 0px;
+        padding: 16px;
         line-height: 1.5;
         color: white;
         font-family: sans-serif;
@@ -1107,7 +1112,7 @@ nav {
 
     .partfour-para {
         font-size: 15px;
-        padding: 8px 0;
+        padding: 14px 16px;
     }
 }
 
@@ -1239,7 +1244,7 @@ nav {
 
     .partfour-para {
         font-size: 14px;
-        padding: 5px 0;
+        padding: 12px 14px;
     }
 }
 

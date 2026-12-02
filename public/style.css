@@ -1491,7 +1491,7 @@ img { display: block; max-width: 100%; }
 }
 
 .track1 {
-    animation: scroll-left 30s linear infinite;
+    animation: scroll-right 30s linear infinite;
 }
 
 .track2 {

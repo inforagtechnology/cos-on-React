@@ -1,9 +1,51 @@
 import PageFrame from "@/runtime/PageFrame.jsx";
 import { Link } from "react-router-dom";
+import { useEffect, useRef } from "react";
 
 // Converted from index.html
 const styles = [{ href: "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" }, { href: "/home_location.css" }, { href: "/header-footer.css" }, { href: "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" }, { href: "/style.css" }, { href: "/Style2.css" }, { css: "\n        * {\n  box-sizing: border-box;\n}\n\nhtml,\nbody {\n  margin: 0;\n  padding: 0;\n  width: 100%;\n  padding-top: 20px;\n  overflow-x: hidden;\n}\n        .fs-img {\n            width: 100%;\n            display: flex;\n            justify-content: center;\n        }\n\n        .fs-img-wrap {\n            width: 100%;\n            max-width: 500px;\n            /* control max size */\n        }\n\n        .fs-img-wrap img {\n            width: 100%;\n            height: auto;\n            display: block;\n            object-fit: contain;\n            /* prevents cut */\n            border-radius: 10px;\n        }\n\n        .fs-img-wrap img {\n            width: 100%;\n            /* height: 370px;       fixed height */\n            object-fit: contain;\n            /* show full image */\n        }\n\n        @media (max-width: 768px) {\n            .fs-img-wrap {\n                max-width: 100%;\n            }\n\n            .fs-img-wrap img {\n                height: auto;\n            }\n        }\n\n        /* Home page student review css code */\n        /* ════════════════════════════════════════════════════════════════════════════\nI'll add the missing :root variables, the .section-sec wrapper rule, and update borders to white for the container and the boxes inside it.\ncss/* ════════════════════════════════════════════════════════════════════════════\n   ROOT VARIABLES\n   ════════════════════════════════════════════════════════════════════════════ */\n:root {\n  --border: rgba(255, 255, 255, 0.35);\n  --radius: 16px;\n  --shadow: 0 12px 28px rgba(0, 0, 0, 0.35);\n  --gold: #f5c518;\n  --ink-m: #d7dcf0;\n  --ink-l: #a8aecb;\n  --cream: rgba(255, 255, 255, 0.06);\n  --indigo: #a78bfa;\n  --indigo-xl: rgba(167, 139, 250, 0.18);\n  --display: 'Segoe UI', Arial, sans-serif;\n}\n\n/* ════════════════════════════════════════════════════════════════════════════\n   SECTION WRAPPER\n   ════════════════════════════════════════════════════════════════════════════ */\n.section-sec {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  padding: 0px 0;\n  width: 100%;\n  box-sizing: border-box;\n}\n\n/* ════════════════════════════════════════════════════════════════════════════\n   SECTION CARDS\n   ════════════════════════════════════════════════════════════════════════════ */\n.section-card {\n  background: radial-gradient(circle, rgba(110, 73, 184, 1) 0%, rgba(0, 0, 0, 1) 42%);\n  border: 1px solid #ffffff;\n  border-radius: var(--radius);\n  padding: 1.75rem;\n  margin-bottom: 1.25rem;\n  box-shadow: var(--shadow);\n  width: 91%;\n  box-sizing: border-box;\n  max-width: 100%;\n  overflow: hidden;\n}\n.section-card h2 {\n  font-size: 21px;\n  font-weight: 800;\n  letter-spacing: -.3px;\n  margin-bottom: 1.1rem;\n  color: #fffbeb;\n}\n\n/* ════════════════════════════════════════════════════════════════════════════\n   REVIEWS\n   ════════════════════════════════════════════════════════════════════════════ */\n.rating-summary { display: flex; gap: 2rem; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; }\n.rating-big {\n  text-align: center; flex-shrink: 0;\n  padding: 1.25rem 1.75rem;\n  background: linear-gradient(135deg, #fffbeb, #e7b214);\n  border-radius: 12px; border: 1px solid #ffffff;\n}\n.rating-num   { font-family: var(--display); font-size: 52px; font-weight: 800; color: var(--gold); line-height: 1; }\n.stars-row    { font-size: 18px; color: var(--gold); letter-spacing: 2px; margin: .3rem 0; }\n.rating-count { font-size: 12px; color:rgb(18, 18, 44); }\n.rating-bars  { flex: 1; min-width: 180px; }\n.rating-bar-row { display: flex; align-items: center; gap: .7rem; margin-bottom: .5rem; }\n.bar-stars    { font-size: 12px; color:rgb(251, 251, 251); min-width: 28px; text-align: right; }\n.bar-track    { flex: 1; height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; }\n.bar-fill     { height: 100%; background: var(--gold); border-radius: 4px; transition: width .8s ease; }\n.bar-pct      { font-size: 12px; color:rgb(245, 241, 241); min-width: 30px; }\n\n.reviews-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }\n.review-card {\n  background: var(--cream);\n  border: 1px solid #ffffff;\n  border-radius: 10px;\n  padding: 1.1rem;\n  min-width: 0;\n}\n.review-top    { display: flex; align-items: center; gap: .7rem; margin-bottom: .7rem; }\n.review-avatar {\n  width: 36px; height: 36px; border-radius: 50%;\n  background: var(--indigo-xl); color: var(--indigo);\n  display: flex; align-items: center; justify-content: center;\n  font-weight: 800; font-size: 13px; flex-shrink: 0;\n}\n.review-name  { font-weight: 700; font-size: 14px; color: wheat; }\n.review-stars { font-size: 12px; color: var(--gold); letter-spacing: 1px; }\n.review-date  { font-size: 11px; color: var(--ink-l); margin-top: 1px; }\n.review-text  { font-size: 13px; color: var(--ink-m); line-height: 1.7; word-wrap: break-word; }\n.helpful      { font-size: 11px; color: var(--ink-l); margin-top: .65rem; cursor: pointer; }\n.helpful span { color: var(--indigo); font-weight: 600; }\n\n/* ════════════════════════════════════════════════════════════════════════════\n   RESPONSIVE — TABLET\n   ════════════════════════════════════════════════════════════════════════════ */\n@media (max-width: 768px) {\n  .section-card {\n    width: 94%;\n    padding: 1.5rem;\n  }\n  .reviews-grid {\n    grid-template-columns: 1fr;\n  }\n}\n\n/* ════════════════════════════════════════════════════════════════════════════\n   RESPONSIVE — MOBILE\n   ════════════════════════════════════════════════════════════════════════════ */\n@media (max-width: 480px) {\n  .section-card {\n    width: 100%;\n    padding: 1.1rem;\n    border-radius: 14px;\n  }\n  .section-card h2 {\n    font-size: 18px;\n  }\n\n  .rating-summary {\n    flex-direction: column;\n    align-items: stretch;\n    gap: 1rem;\n    margin-bottom: 1.5rem;\n  }\n  .rating-big {\n    width: 100%;\n    box-sizing: border-box;\n    padding: 1rem;\n  }\n  .rating-num { font-size: 42px; }\n  .rating-bars { min-width: 0; width: 100%; }\n  .bar-stars { min-width: 24px; font-size: 11px; }\n\n  .reviews-grid { gap: .85rem; }\n  .review-card { padding: 1rem; }\n  .review-name { font-size: 13px; }\n  .review-text { font-size: 12.5px; }\n}\n    " }];
 const scripts = [{ src: "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" }, { src: "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" }, { src: "/script.js", names: {"fn":["showCourseList"],"vars":[],"lex":["faqs","cards","observer"],"consts":["faqs","cards","observer"]} }];
+
+function CountUpStat({ target, suffix = "" }) {
+  const numberRef = useRef(null);
+
+  useEffect(() => {
+    const element = numberRef.current;
+    if (!element || typeof IntersectionObserver === "undefined") return;
+
+    let animationFrame;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      const duration = 1400;
+      const startTime = performance.now();
+      const animate = (currentTime) => {
+        const progress = Math.min((currentTime - startTime) / duration, 1);
+        const easedProgress = 1 - Math.pow(1 - progress, 3);
+        const currentValue = Math.floor(target * easedProgress);
+        element.textContent = `${currentValue.toLocaleString()}${suffix}`;
+
+        if (progress < 1) {
+          animationFrame = requestAnimationFrame(animate);
+        } else {
+          element.textContent = `${target.toLocaleString()}${suffix}`;
+        }
+      };
+
+      animationFrame = requestAnimationFrame(animate);
+    }, { threshold: 0.5 });
+
+    observer.observe(element);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(animationFrame);
+    };
+  }, [target, suffix]);
+
+  return <span ref={numberRef}>{target.toLocaleString()}{suffix}</span>;
+}
 
 export default function Page() {
   return (
@@ -244,63 +286,33 @@ export default function Page() {
         {" "}
         <div className="stats-container">
           <div className="stat-box">
-            <h2>
-              100+ Hrs
-            </h2>
-            {" "}
-            <p>
-              Hands on Learning
-            </p>
+            <h2><CountUpStat target={100} suffix="+ Hrs" /></h2>
+            <p>Hands on Learning</p>
           </div>
           {" "}
           <div className="stat-box">
-            <h2>
-              Live Projects
-            </h2>
-            {" "}
-            <p>
-              Hands-on practical learning
-            </p>
+            <h2>Live Projects</h2>
+            <p>Hands-on practical learning</p>
           </div>
           {" "}
           <div className="stat-box">
-            <h2>
-              50+ Hrs
-            </h2>
-            {" "}
-            <p>
-              Practical Assignments
-            </p>
+            <h2><CountUpStat target={50} suffix="+ Hrs" /></h2>
+            <p>Practical Assignments</p>
           </div>
           {" "}
           <div className="stat-box">
-            <h2>
-              Lifetime
-            </h2>
-            {" "}
-            <p>
-              Community Support
-            </p>
+            <h2>Lifetime</h2>
+            <p>Community Support</p>
           </div>
           {" "}
           <div className="stat-box">
-            <h2>
-              8+
-            </h2>
-            {" "}
-            <p>
-              Experienced Faculties
-            </p>
+            <h2><CountUpStat target={8} suffix="+" /></h2>
+            <p>Experienced Faculties</p>
           </div>
           {" "}
           <div className="stat-box">
-            <h2>
-              300+
-            </h2>
-            {" "}
-            <p>
-              Learners Trained Each Year
-            </p>
+            <h2><CountUpStat target={300} suffix="+" /></h2>
+            <p>Learners Trained Each Year</p>
           </div>
         </div>
         {" "}

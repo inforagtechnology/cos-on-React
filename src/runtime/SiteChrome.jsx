@@ -69,9 +69,9 @@ export function SiteHeader() {
   );
 }
 
-export function SiteFooter() {
+export function SiteFooter({ className = "" }) {
   return (
-    <footer>
+    <footer className={className}>
       <div className="footer-partone">
         <div className="footer-inforag">
           <div className="footer-image">
