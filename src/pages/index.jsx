@@ -223,18 +223,21 @@ export default function Page() {
               </p>
             </div>
             {" "}
-            <div className="home-head-one-content">
-              <h1 id="home-head-one">
-                {"Bridging the Gap Between Learning and Industry in "}
-                <span>
-                  {" Digital Marketing "}
-                </span>
-                {" & "}
-                <span>
-                  {" Full Stack Development "}
-                </span>
-              </h1>
-            </div>
+           <div className="home-head-one-content">
+  <h1 id="home-head-one">
+    {"Bridging the Gap Between Learning and Industry in "}
+    <span>
+      {" Digital Marketing, "}
+    </span>
+    <span>
+      {" Full Stack Development "}
+    </span>
+    {" & "}
+    <span>
+      {" AI & Automation "}
+    </span>
+  </h1>
+</div>
             {" "}
             <div>
               <p id="home-para-two">
@@ -252,6 +255,34 @@ export default function Page() {
               </button>
               {" "}
             </a>
+          </div>
+        </section>
+        <section className="scholarship-section">
+          <div className="scholarship-container">
+            <div className="scholarship-copy">
+              <span className="scholarship-badge">
+                Scholarship-Based Learning Initiative
+              </span>
+              <h2 className="scholarship-heading">
+                India's Next Generation of{" "}
+                <span className="scholarship-heading-accent">Skilled Professionals</span>{" "}
+                Starts Here!
+              </h2>
+              <p className="scholarship-subheading">
+                Learn Skills. Earn Scholarships. Build Your Future.
+              </p>
+              <p className="scholarship-description">
+                Get an opportunity to learn AI Automation, Digital Marketing and Full Stack Development with merit-based scholarships designed to make quality IT education more accessible.
+              </p>
+            </div>
+            <div className="scholarship-award">
+              <span className="scholarship-up-to">Up to</span>
+              <strong className="scholarship-percentage">100%</strong>
+              <span className="scholarship-label">Scholarship</span>
+              <p className="scholarship-disclaimer">
+                Scholarships based on performance in our scholarship test. Terms and eligibility apply.
+              </p>
+            </div>
           </div>
         </section>
         {" "}
@@ -1303,7 +1334,7 @@ export default function Page() {
             </span>
           </h2>
           {" "}
-          <h4>
+          <h4 className="certificate-gallery-description">
             We provide industry-level,
             <span>
               {"ISO-certified "}

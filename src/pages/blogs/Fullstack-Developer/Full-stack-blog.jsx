@@ -1,5 +1,5 @@
 import PageFrame from "@/runtime/PageFrame.jsx";
-import { PublishedBlogCards } from "@/runtime/PublishedBlogs.jsx";
+import { HighlightedBlogTitle, PublishedBlogCards } from "@/runtime/PublishedBlogs.jsx";
 
 // Converted from blogs/Fullstack-Developer/Full-stack-blog.html
 const styles = [];
@@ -71,7 +71,7 @@ export default function Page() {
             {" "}
             <div className="card-overlay">
               <h2 className="card-title">
-                Introduction to Full Stack Development
+                <HighlightedBlogTitle title={"Introduction to Full Stack Development"} />
               </h2>
             </div>
           </div>
@@ -86,7 +86,7 @@ export default function Page() {
             {" "}
             <div className="card-overlay">
               <h2 className="card-title">
-                How the Internet Works
+                <HighlightedBlogTitle title={"How the Internet Works"} />
               </h2>
             </div>
           </div>
@@ -101,7 +101,7 @@ export default function Page() {
             {" "}
             <div className="card-overlay">
               <h2 className="card-title">
-                {"VS Code Setup & Extensions"}
+                <HighlightedBlogTitle title={"VS Code Setup & Extensions"} />
               </h2>
             </div>
           </div>
@@ -116,7 +116,7 @@ export default function Page() {
             {" "}
             <div className="card-overlay">
               <h2 className="card-title">
-                {"HTML Basics & Semantic Elements"}
+                <HighlightedBlogTitle title={"HTML Basics & Semantic Elements"} />
               </h2>
             </div>
           </div>
@@ -131,7 +131,7 @@ export default function Page() {
             {" "}
             <div className="card-overlay">
               <h2 className="card-title">
-                {"HTML Forms & Validation"}
+                <HighlightedBlogTitle title={"HTML Forms & Validation"} />
               </h2>
             </div>
           </div>
@@ -146,7 +146,7 @@ export default function Page() {
             {" "}
             <div className="card-overlay">
               <h2 className="card-title">
-                {"CSS Fundamentals & Selectors"}
+                <HighlightedBlogTitle title={"CSS Fundamentals & Selectors"} />
               </h2>
             </div>
           </div>
@@ -161,7 +161,7 @@ export default function Page() {
             {" "}
             <div className="card-overlay">
               <h2 className="card-title">
-                Flexbox Layout System
+                <HighlightedBlogTitle title={"Flexbox Layout System"} />
               </h2>
             </div>
           </div>
@@ -176,7 +176,7 @@ export default function Page() {
             {" "}
             <div className="card-overlay">
               <h2 className="card-title">
-                {"CSS Grid & Responsive Design"}
+                <HighlightedBlogTitle title={"CSS Grid & Responsive Design"} />
               </h2>
             </div>
           </div>
@@ -191,7 +191,7 @@ export default function Page() {
             {" "}
             <div className="card-overlay">
               <h2 className="card-title">
-                {"Git & GitHub Integration"}
+                <HighlightedBlogTitle title={"Git & GitHub Integration"} />
               </h2>
             </div>
           </div>
@@ -206,7 +206,7 @@ export default function Page() {
             {" "}
             <div className="card-overlay">
               <h2 className="card-title">
-                Build a Responsive Landing Page
+                <HighlightedBlogTitle title={"Build a Responsive Landing Page"} />
               </h2>
             </div>
           </div>
@@ -221,7 +221,7 @@ export default function Page() {
             {" "}
             <div className="card-overlay">
               <h2 className="card-title">
-                {"JavaScript Basics (Logic & Conditionals)"}
+                <HighlightedBlogTitle title={"JavaScript Basics (Logic & Conditionals)"} />
               </h2>
             </div>
           </div>
@@ -236,7 +236,7 @@ export default function Page() {
             {" "}
             <div className="card-overlay">
               <h2 className="card-title">
-                {"Functions, Arrays & Objects"}
+                <HighlightedBlogTitle title={"Functions, Arrays & Objects"} />
               </h2>
             </div>
           </div>
@@ -251,7 +251,7 @@ export default function Page() {
             {" "}
             <div className="card-overlay">
               <h2 className="card-title">
-                {"DOM Manipulation & Event Handling"}
+                <HighlightedBlogTitle title={"DOM Manipulation & Event Handling"} />
               </h2>
             </div>
           </div>
@@ -266,7 +266,7 @@ export default function Page() {
             {" "}
             <div className="card-overlay">
               <h2 className="card-title">
-                ES6+ Modern Features
+                <HighlightedBlogTitle title={"ES6+ Modern Features"} />
               </h2>
             </div>
           </div>
@@ -281,7 +281,7 @@ export default function Page() {
             {" "}
             <div className="card-overlay">
               <h2 className="card-title">
-                Asynchronous JavaScript (Promises / Async-Await)
+                <HighlightedBlogTitle title={"Asynchronous JavaScript (Promises / Async-Await)"} />
               </h2>
             </div>
           </div>
@@ -296,7 +296,7 @@ export default function Page() {
             {" "}
             <div className="card-overlay">
               <h2 className="card-title">
-                {"React Introduction & Architecture"}
+                <HighlightedBlogTitle title={"React Introduction & Architecture"} />
               </h2>
             </div>
           </div>
@@ -311,7 +311,7 @@ export default function Page() {
             {" "}
             <div className="card-overlay">
               <h2 className="card-title">
-                {"JSX & Component Workflows"}
+                <HighlightedBlogTitle title={"JSX & Component Workflows"} />
               </h2>
             </div>
           </div>
@@ -326,7 +326,7 @@ export default function Page() {
             {" "}
             <div className="card-overlay">
               <h2 className="card-title">
-                {"Props & State Re-rendering Management"}
+                <HighlightedBlogTitle title={"Props & State Re-rendering Management"} />
               </h2>
             </div>
           </div>
@@ -341,7 +341,7 @@ export default function Page() {
             {" "}
             <div className="card-overlay">
               <h2 className="card-title">
-                React Hooks (useState, useEffect)
+                <HighlightedBlogTitle title={"React Hooks (useState, useEffect)"} />
               </h2>
             </div>
           </div>
@@ -356,7 +356,7 @@ export default function Page() {
             {" "}
             <div className="card-overlay">
               <h2 className="card-title">
-                React Router Dynamic Navigation
+                <HighlightedBlogTitle title={"React Router Dynamic Navigation"} />
               </h2>
             </div>
           </div>
@@ -371,7 +371,7 @@ export default function Page() {
             {" "}
             <div className="card-overlay">
               <h2 className="card-title">
-                {"Axios & API Data Fetching Lifecycle"}
+                <HighlightedBlogTitle title={"Axios & API Data Fetching Lifecycle"} />
               </h2>
             </div>
           </div>
@@ -386,7 +386,7 @@ export default function Page() {
             {" "}
             <div className="card-overlay">
               <h2 className="card-title">
-                {"Node.js Basics & V8 Engine Runtime"}
+                <HighlightedBlogTitle title={"Node.js Basics & V8 Engine Runtime"} />
               </h2>
             </div>
           </div>
@@ -401,7 +401,7 @@ export default function Page() {
             {" "}
             <div className="card-overlay">
               <h2 className="card-title">
-                {"Express.js Framework & Middleware"}
+                <HighlightedBlogTitle title={"Express.js Framework & Middleware"} />
               </h2>
             </div>
           </div>
@@ -416,7 +416,7 @@ export default function Page() {
             {" "}
             <div className="card-overlay">
               <h2 className="card-title">
-                RESTful APIs Architecture Patterns
+                <HighlightedBlogTitle title={"RESTful APIs Architecture Patterns"} />
               </h2>
             </div>
           </div>
@@ -431,7 +431,7 @@ export default function Page() {
             {" "}
             <div className="card-overlay">
               <h2 className="card-title">
-                {"MongoDB & NoSQL Databases Architecture"}
+                <HighlightedBlogTitle title={"MongoDB & NoSQL Databases Architecture"} />
               </h2>
             </div>
           </div>
@@ -446,7 +446,7 @@ export default function Page() {
             {" "}
             <div className="card-overlay">
               <h2 className="card-title">
-                Building a Complete Full Stack CRUD Application
+                <HighlightedBlogTitle title={"Building a Complete Full Stack CRUD Application"} />
               </h2>
             </div>
           </div>
@@ -461,7 +461,7 @@ export default function Page() {
             {" "}
             <div className="card-overlay">
               <h2 className="card-title">
-                JSON Web Tokens (JWT) Secure Authentication Flow
+                <HighlightedBlogTitle title={"JSON Web Tokens (JWT) Secure Authentication Flow"} />
               </h2>
             </div>
           </div>
@@ -476,7 +476,7 @@ export default function Page() {
             {" "}
             <div className="card-overlay">
               <h2 className="card-title">
-                {"File Uploads & Binary Stream Storage"}
+                <HighlightedBlogTitle title={"File Uploads & Binary Stream Storage"} />
               </h2>
             </div>
           </div>
@@ -491,7 +491,7 @@ export default function Page() {
             {" "}
             <div className="card-overlay">
               <h2 className="card-title">
-                Deploying Full Stack MERN Apps to Cloud Platforms
+                <HighlightedBlogTitle title={"Deploying Full Stack MERN Apps to Cloud Platforms"} />
               </h2>
             </div>
           </div>
@@ -506,7 +506,7 @@ export default function Page() {
             {" "}
             <div className="card-overlay">
               <h2 className="card-title">
-                {"Portfolio Structuring, Engineering Mock Interviews & Next Steps"}
+                <HighlightedBlogTitle title={"Portfolio Structuring, Engineering Mock Interviews & Next Steps"} />
               </h2>
             </div>
           </div>

@@ -48,6 +48,18 @@ function titleFromSlug(slug) {
     .join(" ");
 }
 
+export function HighlightedBlogTitle({ title }) {
+  const firstSpace = title.search(/\s/);
+  if (firstSpace === -1) return <span className="card-title__highlight">{title}</span>;
+
+  return (
+    <>
+      <span className="card-title__highlight">{title.slice(0, firstSpace)}</span>
+      {title.slice(firstSpace)}
+    </>
+  );
+}
+
 const LEGACY_BLOG_POSTS = Object.keys(LEGACY_BLOG_PAGES)
   .filter((modulePath) => !NON_ARTICLE_PAGES.has(modulePath))
   .map((modulePath) => {
@@ -167,7 +179,9 @@ export function PublishedBlogCards({ category }) {
                 <span className="published-blog-card__category">
                   {CATEGORY_LABELS[post.category]}
                 </span>
-                <h2 className="card-title">{post.title}</h2>
+                <h2 className="card-title">
+                  <HighlightedBlogTitle title={post.title} />
+                </h2>
                 {post.excerpt && <p className="published-blog-card__excerpt">{post.excerpt}</p>}
               </div>
             </Link>
@@ -283,7 +297,9 @@ export function PublishedBlogIndex() {
                     <span className="published-blog-card__category">
                       {CATEGORY_LABELS[post.category]}
                     </span>
-                    <h2 className="card-title">{post.title}</h2>
+                    <h2 className="card-title">
+                      <HighlightedBlogTitle title={post.title} />
+                    </h2>
                     {post.excerpt && <p className="published-blog-card__excerpt">{post.excerpt}</p>}
                   </div>
                 </Link>

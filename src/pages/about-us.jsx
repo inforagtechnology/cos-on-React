@@ -676,7 +676,7 @@ export default function Page() {
                 </li>
                 {" "}
                 <li>
-                  Frontend Developer
+                  MERN Stack Developer
                 </li>
               </ul>
             </div>
@@ -714,7 +714,7 @@ export default function Page() {
               {" "}
               <ul>
                 <li>
-                  Ms. Pooja tripathi
+                  Ms. Pooja Tripathi
                 </li>
                 {" "}
                 <li>
@@ -757,7 +757,7 @@ export default function Page() {
               {" "}
               <ul>
                 <li>
-                  Ms. Anjali 
+                  Ms. Anjali Mandliya
                 </li>
                 {" "}
                 <li>
@@ -836,7 +836,7 @@ export default function Page() {
               <img src="./img/value.jpg" alt="" />
               {" "}
               <p className="partfour-para">
-                At Code of School, we uphold transparency for clear learning paths, foster innovation to impart cutting-edge skills, maintain a student-first focus to support every learner, strive for excellence in curriculum and delivery, ensure integrity in mentorship, encourage collaboration to build a strong community, embrace adaptability to meet evolving tech trends, and provide performance-focused training to guarantee genuine career growth.Deep Research Canvas Image.
+               At Code of School, we uphold transparency for clear learning paths, foster innovation with cutting-edge skills, maintain a student-first focus for every learner, strive for curriculum excellence, ensure mentorship integrity, encourage collaboration to build strong communities, embrace adaptability for evolving tech trends, and deliver performance-focused training for genuine career growth.
               </p>
             </div>
             {" "}

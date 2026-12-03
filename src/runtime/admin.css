@@ -906,6 +906,11 @@
   color: #fbbf24;
 }
 
+.card-title__highlight {
+  color: #f97316;
+  -webkit-text-fill-color: #f97316;
+}
+
 .published-blogs__all,
 .published-article__back,
 .published-article-state a {

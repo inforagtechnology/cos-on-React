@@ -1,6 +1,6 @@
 import PageFrame from "@/runtime/PageFrame.jsx";
 import { Link } from "react-router-dom";
-import { PublishedBlogCards } from "@/runtime/PublishedBlogs.jsx";
+import { HighlightedBlogTitle, PublishedBlogCards } from "@/runtime/PublishedBlogs.jsx";
 
 // Converted from blogs/Digital-Marketing/digital-marketing-blog.html
 const styles = [{ href: "/blogs/Blog-main.css" }, { href: "/header-footer.css" }, { href: "/blogs/style.css" }, { css: "\n        /* ==========================================================================\n           1. Global Styles & Theme Background\n           ========================================================================== */\n    " }];
@@ -99,7 +99,7 @@ export default function Page() {
             {" "}
             <div className="card-overlay">
               <h2 className="card-title">
-                The Future of Fashion: Sustainable Practices in the Industry
+                <HighlightedBlogTitle title={"The Future of Fashion: Sustainable Practices in the Industry"} />
               </h2>
             </div>
           </div>
@@ -110,7 +110,7 @@ export default function Page() {
             {" "}
             <div className="card-overlay">
               <h2 className="card-title">
-                Is AI Slop the New Brand Risk?
+                <HighlightedBlogTitle title={"Is AI Slop the New Brand Risk?"} />
               </h2>
             </div>
           </div>
@@ -121,7 +121,7 @@ export default function Page() {
             {" "}
             <div className="card-overlay">
               <h2 className="card-title">
-                Is Performance Max Right for Your Campaign? A Practical Guide
+                <HighlightedBlogTitle title={"Is Performance Max Right for Your Campaign? A Practical Guide"} />
               </h2>
             </div>
           </div>
@@ -132,7 +132,7 @@ export default function Page() {
             {" "}
             <div className="card-overlay">
               <h2 className="card-title">
-                {"AI Agents vs Automation: Choose the Right Approach for Your Marketing Tasks "}
+                <HighlightedBlogTitle title={"AI Agents vs Automation: Choose the Right Approach for Your Marketing Tasks "} />
               </h2>
             </div>
           </div>
@@ -143,7 +143,7 @@ export default function Page() {
             {" "}
             <div className="card-overlay">
               <h2 className="card-title">
-                Creating Accessible Emails: A Practical Guide for Marketers
+                <HighlightedBlogTitle title={"Creating Accessible Emails: A Practical Guide for Marketers"} />
               </h2>
             </div>
           </div>
@@ -154,7 +154,7 @@ export default function Page() {
             {" "}
             <div className="card-overlay">
               <h2 className="card-title">
-                Which Google Ads Smart Bidding Strategy Is Right for Your Campaign?
+                <HighlightedBlogTitle title={"Which Google Ads Smart Bidding Strategy Is Right for Your Campaign?"} />
               </h2>
             </div>
           </div>
@@ -169,7 +169,7 @@ export default function Page() {
             {" "}
             <div className="card-overlay">
               <h2 className="card-title">
-                Data Visualization: Tools and Tips for Marketers
+                <HighlightedBlogTitle title={"Data Visualization: Tools and Tips for Marketers"} />
               </h2>
             </div>
           </div>
@@ -180,7 +180,7 @@ export default function Page() {
             {" "}
             <div className="card-overlay">
               <h2 className="card-title">
-                Agile Marketing Metrics That Matter: Leading vs. Lagging
+                <HighlightedBlogTitle title={"Agile Marketing Metrics That Matter: Leading vs. Lagging"} />
               </h2>
             </div>
           </div>

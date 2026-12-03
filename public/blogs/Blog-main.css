@@ -111,11 +111,18 @@
 
         .card-title {
             color: #ffffff;
+            background: none;
+            -webkit-text-fill-color: #ffffff;
             font-size: 1.1rem;
             font-weight: 700;
             line-height: 1.35;
             letter-spacing: -0.01em;
             text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .card-title__highlight {
+            color: #f97316;
+            -webkit-text-fill-color: #f97316;
         }
 
         /* Custom Premium Badge Component */
