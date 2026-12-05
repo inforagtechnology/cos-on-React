@@ -675,8 +675,8 @@ on conflict (user_id) do nothing;`;
                 required
               />
               <small>
-                Use ## for section headings, ### for subheadings, and - or 1. for lists.
-                Separate paragraphs with a blank line.
+                Supports Markdown headings and lists, or basic HTML such as &lt;p&gt;, &lt;h2&gt;,
+                &lt;ul&gt;, and &lt;img src=&quot;https://…&quot;&gt;. Images need a secure URL.
               </small>
             </label>
           </div>

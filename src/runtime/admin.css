@@ -1628,6 +1628,70 @@
   line-height: 1.75;
 }
 
+.published-article--legacy .bp-article-body img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  margin: 28px auto;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.3);
+}
+
+.published-article--legacy .bp-article-body figure {
+  margin: 28px 0;
+}
+
+.published-article--legacy .bp-article-body figcaption {
+  margin-top: 10px;
+  color: #94a3b8;
+  font-size: 13px;
+  text-align: center;
+}
+
+.published-article--legacy .bp-article-body blockquote {
+  margin: 26px 0;
+  padding: 18px 22px;
+  border-left: 4px solid #fbbf24;
+  border-radius: 0 12px 12px 0;
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.045);
+  font-size: 18px;
+  line-height: 1.75;
+}
+
+.published-article--legacy .bp-article-body pre {
+  overflow-x: auto;
+  margin: 24px 0;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  color: #e2e8f0;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.published-article--legacy .bp-article-body table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 24px 0;
+  border-collapse: collapse;
+}
+
+.published-article--legacy .bp-article-body th,
+.published-article--legacy .bp-article-body td {
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #cbd5e1;
+  text-align: left;
+}
+
+.published-article--legacy .bp-article-body th {
+  color: #fbbf24;
+  background: rgba(255, 255, 255, 0.05);
+}
+
 .published-article--legacy .bp-toc-sidebar {
   border-radius: 18px;
   background: rgba(13, 16, 29, 0.92);

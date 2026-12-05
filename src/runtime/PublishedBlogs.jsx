@@ -524,7 +524,7 @@
 // }
 
 
-import { useEffect, useState } from "react";
+import { createElement, useEffect, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
 import PageFrame from "./PageFrame.jsx";
 import { SiteHeader } from "./SiteChrome.jsx";
@@ -790,7 +790,7 @@ function parseArticleContent(content) {
 /* Rendered as React elements (no innerHTML), so it stays safe.        */
 /* ------------------------------------------------------------------ */
 const INLINE_RE = /(\*\*[^*]+\*\*|\*[^*\s][^*]*\*|\[[^\]]+\]\([^)\s]+\))/g;
-const SAFE_HREF_RE = /^(\/|https?:\/\/|mailto:|tel:|#)/i;
+const SAFE_HREF_RE = /^(?:\/(?!\/)|https?:\/\/|mailto:|tel:|#)/i;
 
 function renderInline(text) {
   return text
@@ -828,6 +828,87 @@ function renderInline(text) {
       }
       return part;
     });
+}
+
+const ARTICLE_HTML_TAGS = new Set([
+    "p", "br", "strong", "b", "em", "i", "u", "s", "del",
+    "h1", "h2", "h3", "h4", "ul", "ol", "li", "blockquote",
+    "a", "img", "figure", "figcaption", "pre", "code", "hr",
+    "div", "span", "table", "thead", "tbody", "tr", "th", "td",
+]);
+const BLOCKED_HTML_TAGS = new Set([
+    "script", "style", "iframe", "object", "embed", "svg", "math",
+    "form", "input", "button", "textarea", "select", "option",
+]);
+const HTML_CONTENT_RE = /<\/?(?:p|br|strong|b|em|i|h[1-4]|ul|ol|li|blockquote|a|img|figure|figcaption|pre|code|hr|div|span|table|thead|tbody|tr|th|td)\b/i;
+
+function renderHtmlContent(content) {
+    if (typeof DOMParser === "undefined") return null;
+
+    const parsed = new DOMParser().parseFromString(content, "text/html");
+    const headings = [];
+    let headingIndex = 0;
+
+    function renderNode(node, key) {
+      if (node.nodeType === Node.TEXT_NODE) return node.nodeValue;
+      if (node.nodeType !== Node.ELEMENT_NODE) return null;
+
+      const tag = node.tagName.toLowerCase();
+      if (BLOCKED_HTML_TAGS.has(tag)) return null;
+
+      const children = Array.from(node.childNodes)
+        .map((child, index) => renderNode(child, `${key}-${index}`))
+        .filter((child) => child !== null);
+
+      if (tag === "img") {
+        const src = node.getAttribute("src")?.trim() || "";
+        if (!/^(https:\/\/|\/(?!\/))/i.test(src)) return null;
+        return createElement("img", {
+          key,
+          src,
+          alt: node.getAttribute("alt") || "",
+          loading: "lazy",
+        });
+      }
+
+      if (tag === "a") {
+        const href = node.getAttribute("href")?.trim() || "";
+        if (!SAFE_HREF_RE.test(href)) return children;
+        const external = /^https?:\/\//i.test(href);
+        const props = {
+          key,
+          className: "bp-article-body-link",
+          ...(external ? { target: "_blank", rel: "noopener noreferrer" } : {}),
+        };
+        return href.startsWith("/") && !href.startsWith("//")
+          ? createElement(Link, { ...props, to: href }, ...children)
+          : createElement("a", { ...props, href }, ...children);
+      }
+
+      if (!ARTICLE_HTML_TAGS.has(tag)) return children;
+
+      const isHeading = ["h1", "h2", "h3", "h4"].includes(tag);
+      if (!isHeading) return createElement(tag, { key }, ...children);
+
+      headingIndex += 1;
+      const id = (node.textContent || "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
+      const heading = {
+        id: `${id || "section"}-${headingIndex}`,
+        text: stripMarkdown(node.textContent || ""),
+        type: tag === "h3" || tag === "h4" ? "subheading" : "heading",
+      };
+      headings.push(heading);
+      return createElement(tag === "h1" ? "h2" : tag, { key, id: heading.id }, ...children);
+    }
+
+    const nodes = Array.from(parsed.body.childNodes)
+      .map((node, index) => renderNode(node, `html-${index}`))
+      .filter((node) => node !== null);
+
+    return { nodes, headings };
 }
 
 /* ------------------------------------------------------------------ */
@@ -1153,8 +1234,11 @@ export function PublishedBlogPage() {
     );
   }
 
-  const contentBlocks = parseArticleContent(post.content);
-  const headings = contentBlocks.filter((block) =>
+  const htmlContent = HTML_CONTENT_RE.test(post.content)
+    ? renderHtmlContent(post.content)
+    : null;
+  const contentBlocks = htmlContent ? [] : parseArticleContent(post.content);
+  const headings = htmlContent?.headings || contentBlocks.filter((block) =>
     block.type === "heading" || block.type === "subheading"
   );
   const publishedDate = new Date(post.published_at).toLocaleDateString(undefined, {
@@ -1266,28 +1350,30 @@ export function PublishedBlogPage() {
           )}
 
           <div className="bp-article-body published-article__content">
-            {contentBlocks.map((block, index) => {
-              if (block.type === "heading") {
-                return <h2 id={block.id} key={block.id}>{block.text}</h2>;
-              }
-              if (block.type === "subheading") {
-                return <h3 id={block.id} key={block.id}>{block.text}</h3>;
-              }
-              if (block.type === "list" || block.type === "ordered-list") {
-                const List = block.type === "ordered-list" ? "ol" : "ul";
-                return (
-                  <List key={`list-${index}`}>
-                    {block.items.map((item, itemIndex) => (
-                      <li key={itemIndex}>{renderInline(item)}</li>
-                    ))}
-                  </List>
-                );
-              }
-              if (block.type === "quote") {
-                return <blockquote key={`quote-${index}`}>{renderInline(block.text)}</blockquote>;
-              }
-              return <p key={`paragraph-${index}`}>{renderInline(block.text)}</p>;
-            })}
+            {htmlContent
+              ? htmlContent.nodes
+              : contentBlocks.map((block, index) => {
+                  if (block.type === "heading") {
+                    return <h2 id={block.id} key={block.id}>{renderInline(block.text)}</h2>;
+                  }
+                  if (block.type === "subheading") {
+                    return <h3 id={block.id} key={block.id}>{renderInline(block.text)}</h3>;
+                  }
+                  if (block.type === "list" || block.type === "ordered-list") {
+                    const List = block.type === "ordered-list" ? "ol" : "ul";
+                    return (
+                      <List key={`list-${index}`}>
+                        {block.items.map((item, itemIndex) => (
+                          <li key={itemIndex}>{renderInline(item)}</li>
+                        ))}
+                      </List>
+                    );
+                  }
+                  if (block.type === "quote") {
+                    return <blockquote key={`quote-${index}`}>{renderInline(block.text)}</blockquote>;
+                  }
+                  return <p key={`paragraph-${index}`}>{renderInline(block.text)}</p>;
+                })}
           </div>
         </section>
 
