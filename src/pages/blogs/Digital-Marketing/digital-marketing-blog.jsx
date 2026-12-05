@@ -25,7 +25,6 @@ export default function Page() {
         <h1 className="blog-header">
           Digital Marketing Blog
         </h1>
-        <PublishedBlogCards category="digital-marketing" />
         {" "}
         {" "}
         <div className="filter-tags-cloud">
@@ -93,6 +92,7 @@ export default function Page() {
         {" "}
         {" "}
         <div className="blog-grid">
+          <PublishedBlogCards category="digital-marketing" />
           {" "}
           <div className="blog-card">
             <img className="card-thumbnail" src={"https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=400&q=80"} alt="Sustainable Fashion Workflow" />

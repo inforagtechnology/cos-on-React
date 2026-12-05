@@ -34,6 +34,8 @@ export default function AdminPanel() {
   const [adminStatus, setAdminStatus] = useState("checking");
   const [posts, setPosts] = useState([]);
   const [postsLoading, setPostsLoading] = useState(false);
+  const [categories, setCategories] = useState([]);
+  const [newCategoryName, setNewCategoryName] = useState("");
   const [form, setForm] = useState(EMPTY_FORM);
   const [editingPost, setEditingPost] = useState(null);
   const [imageFile, setImageFile] = useState(null);
@@ -111,19 +113,27 @@ export default function AdminPanel() {
 
     let active = true;
     setPostsLoading(true);
-    supabase
-      .from("blog_posts")
-      .select("*")
-      .order("created_at", { ascending: false })
-      .then(({ data, error: postsError }) => {
+    Promise.all([
+      supabase
+        .from("blog_posts")
+        .select("*")
+        .order("created_at", { ascending: false }),
+      supabase
+        .from("blog_categories")
+        .select("id, name, slug, sort_order")
+        .order("sort_order", { ascending: true })
+        .order("name", { ascending: true }),
+    ]).then(([postsResult, categoriesResult]) => {
         if (!active) return;
-        if (postsError) setError(postsError.message);
-        else setPosts(data || []);
+        if (postsResult.error) setError(postsResult.error.message);
+        else setPosts(postsResult.data || []);
+        if (categoriesResult.error) setError(categoriesResult.error.message);
+        else setCategories(categoriesResult.data || []);
         setPostsLoading(false);
       })
-      .catch((postsError) => {
+      .catch((loadError) => {
         if (!active) return;
-        setError(postsError.message || "Could not load articles.");
+        setError(loadError.message || "Could not load articles.");
         setPostsLoading(false);
       });
 
@@ -211,6 +221,10 @@ export default function AdminPanel() {
   async function savePost(status) {
     if (!form.title.trim() || !form.slug.trim() || !form.content.trim()) {
       setError("Title, URL slug, and article content are required.");
+      return;
+    }
+    if (!form.category || !categories.some((category) => category.slug === form.category)) {
+      setError("Select a category before saving the article.");
       return;
     }
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(form.slug)) {
@@ -347,6 +361,68 @@ export default function AdminPanel() {
     setBusy(false);
   }
 
+  async function addCategory(event) {
+    event.preventDefault();
+    const name = newCategoryName.trim();
+    if (!name) return;
+    const slug = slugify(name);
+    if (!slug) {
+      setError("Category name must include letters or numbers.");
+      return;
+    }
+
+    setBusy(true);
+    setError("");
+    setNotice("");
+    try {
+      const { data, error: categoryError } = await supabase
+        .from("blog_categories")
+        .insert({
+          name,
+          slug,
+          sort_order: categories.length
+            ? Math.max(...categories.map((category) => category.sort_order || 0)) + 10
+            : 10,
+        })
+        .select()
+        .single();
+      if (categoryError) throw categoryError;
+      setCategories((current) => [...current, data].sort((first, second) =>
+        (first.sort_order || 0) - (second.sort_order || 0)
+      ));
+      setNewCategoryName("");
+      setNotice(`Category "${name}" added.`);
+    } catch (categoryError) {
+      setError(categoryError.message || "The category could not be added.");
+    }
+    setBusy(false);
+  }
+
+  async function deleteCategory(category) {
+    if (!window.confirm(`Delete "${category.name}"? Categories with articles cannot be deleted.`)) return;
+    setBusy(true);
+    setError("");
+    setNotice("");
+    try {
+      const { error: categoryError } = await supabase
+        .from("blog_categories")
+        .delete()
+        .eq("id", category.id);
+      if (categoryError) throw categoryError;
+      setCategories((current) => current.filter((item) => item.id !== category.id));
+      if (form.category === category.slug) {
+        setForm((current) => ({
+          ...current,
+          category: categories.find((item) => item.id !== category.id)?.slug || "",
+        }));
+      }
+      setNotice(`Category "${category.name}" deleted.`);
+    } catch (categoryError) {
+      setError(categoryError.message || "The category could not be deleted.");
+    }
+    setBusy(false);
+  }
+
   if (!isSupabaseConfigured) {
     return (
       <main className="admin-setup">
@@ -475,6 +551,53 @@ on conflict (user_id) do nothing;`;
         {error && <p className="admin-alert admin-alert--error" role="alert">{error}</p>}
         {notice && <p className="admin-alert admin-alert--success" role="status">{notice}</p>}
 
+        <section className="admin-category-manager">
+          <div className="admin-section-heading">
+            <div>
+              <p className="admin-brand__eyebrow">CATEGORIES</p>
+              <h2>Manage blog categories</h2>
+            </div>
+            <span className="admin-count">{categories.length} {categories.length === 1 ? "category" : "categories"}</span>
+          </div>
+          <div className="admin-category-layout">
+            <form className="admin-category-add" onSubmit={addCategory}>
+              <label className="admin-field">
+                Category name
+                <input
+                  value={newCategoryName}
+                  onChange={(event) => setNewCategoryName(event.target.value)}
+                  maxLength={80}
+                  placeholder="For example, Artificial Intelligence"
+                  required
+                />
+              </label>
+              <button className="admin-button admin-button--primary" type="submit" disabled={busy}>
+                Add category
+              </button>
+            </form>
+            {categories.length > 0 && (
+              <div className="admin-category-list">
+                {categories.map((category) => (
+                  <div className="admin-category-row" key={category.id}>
+                    <div className="admin-category-row__name">
+                      <strong>{category.name}</strong>
+                      <small>/{category.slug}</small>
+                    </div>
+                    <button
+                      className="admin-button admin-button--danger"
+                      type="button"
+                      onClick={() => deleteCategory(category)}
+                      disabled={busy}
+                    >
+                      Delete
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+
         <section className="admin-editor">
           <div className="admin-section-heading">
             <div>
@@ -518,8 +641,10 @@ on conflict (user_id) do nothing;`;
                 value={form.category}
                 onChange={(event) => setForm((current) => ({ ...current, category: event.target.value }))}
               >
-                <option value="digital-marketing">Digital Marketing</option>
-                <option value="full-stack">Full Stack Development</option>
+                {categories.length === 0 && <option value="">No categories available</option>}
+                {categories.map((category) => (
+                  <option value={category.slug} key={category.id}>{category.name}</option>
+                ))}
               </select>
             </label>
             <label className="admin-field">
@@ -546,10 +671,13 @@ on conflict (user_id) do nothing;`;
                 value={form.content}
                 onChange={(event) => setForm((current) => ({ ...current, content: event.target.value }))}
                 rows={14}
-                placeholder="Write your article here. Separate paragraphs with a blank line."
+                placeholder={"Write your article here.\n\n## Section heading\nParagraph text...\n\n### Subheading\nMore text...\n\n- List item"}
                 required
               />
-              <small>Plain text is used for safety. Separate paragraphs with a blank line.</small>
+              <small>
+                Use ## for section headings, ### for subheadings, and - or 1. for lists.
+                Separate paragraphs with a blank line.
+              </small>
             </label>
           </div>
           <div className="admin-editor__actions">
@@ -589,7 +717,7 @@ on conflict (user_id) do nothing;`;
                         {post.status === "published" ? "Published" : "Draft"}
                       </span>
                     </div>
-                    <p>{post.category === "full-stack" ? "Full Stack Development" : "Digital Marketing"} · /{post.slug}</p>
+                    <p>{categories.find((category) => category.slug === post.category)?.name || post.category} · /{post.slug}</p>
                     {post.status === "published" && (
                       <Link to={`/blogs/posts/${post.slug}`} target="_blank" rel="noreferrer">
                         View published article

@@ -2,7 +2,11 @@ import PageFrame from "@/runtime/PageFrame.jsx";
 import { HighlightedBlogTitle, PublishedBlogCards } from "@/runtime/PublishedBlogs.jsx";
 
 // Converted from blogs/Fullstack-Developer/Full-stack-blog.html
-const styles = [];
+const styles = [
+  { href: "/blogs/Blog-main.css" },
+  { href: "/header-footer.css" },
+  { href: "/blogs/style.css" },
+];
 const scripts = [{ src: "/blogs/script.js", names: {"fn":[],"vars":[],"lex":[],"consts":[]} }, { src: "/script.js", names: {"fn":["showCourseList"],"vars":[],"lex":["faqs","cards","observer"],"consts":["faqs","cards","observer"]} }];
 
 export default function Page() {
@@ -21,7 +25,6 @@ export default function Page() {
         <h1 className="blog-header">
           MERN Full Stack Development
         </h1>
-        <PublishedBlogCards category="full-stack" />
         {" "}
         {" "}
         <div className="filter-tags-cloud">
@@ -61,6 +64,7 @@ export default function Page() {
         {" "}
         {" "}
         <div className="blog-grid">
+          <PublishedBlogCards category="full-stack" />
           {" "}
           <div className="blog-card">
             <div className="premium-badge">

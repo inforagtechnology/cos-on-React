@@ -821,7 +821,7 @@ export default function Page() {
         </div>
       </section>
       {" "}
-      <div className="dashboard-container">
+      {/* <div className="dashboard-container">
         <h1 className="blog-header">
           Digital Marketing Blog
         </h1>
@@ -1002,7 +1002,7 @@ export default function Page() {
             {" "}
           </a>
         </div>
-      </div>
+      </div> */}
       {" "}
       {" "}
       <section className="faq-section">

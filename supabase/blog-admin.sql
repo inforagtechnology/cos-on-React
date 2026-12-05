@@ -8,7 +8,7 @@ drop policy if exists "Admins can read their own allowlist record" on public.blo
 create policy "Admins can read their own allowlist record"
   on public.blog_admins for select to authenticated
   using (user_id = auth.uid());
-grant select on public.blog_admins to authenticated;
+grant select on public.blog_admins to anon, authenticated;
 
 create table if not exists public.blog_posts (
   id uuid primary key default gen_random_uuid(),
@@ -26,6 +26,79 @@ create table if not exists public.blog_posts (
   updated_at timestamptz not null default now(),
   check ((status = 'draft' and published_at is null) or (status = 'published' and published_at is not null))
 );
+
+create table if not exists public.blog_categories (
+  id uuid primary key default gen_random_uuid(),
+  name text not null,
+  slug text not null unique check (slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'),
+  sort_order integer not null default 0,
+  created_at timestamptz not null default now()
+);
+
+insert into public.blog_categories (name, slug, sort_order)
+values
+  ('Digital Marketing', 'digital-marketing', 10),
+  ('Full Stack Development', 'full-stack', 20)
+on conflict (slug) do update
+  set name = excluded.name;
+
+alter table public.blog_posts
+  drop constraint if exists blog_posts_category_check;
+
+alter table public.blog_posts
+  drop constraint if exists blog_posts_category_fkey;
+
+alter table public.blog_posts
+  add constraint blog_posts_category_fkey
+  foreign key (category)
+  references public.blog_categories (slug)
+  on update cascade
+  on delete restrict;
+
+alter table public.blog_categories enable row level security;
+drop policy if exists "Blog categories are public" on public.blog_categories;
+create policy "Blog categories are public"
+  on public.blog_categories for select to anon, authenticated
+  using (true);
+
+drop policy if exists "Admins can create blog categories" on public.blog_categories;
+create policy "Admins can create blog categories"
+  on public.blog_categories for insert to authenticated
+  with check (
+    exists (
+      select 1 from public.blog_admins
+      where blog_admins.user_id = auth.uid()
+    )
+  );
+
+drop policy if exists "Admins can update blog categories" on public.blog_categories;
+create policy "Admins can update blog categories"
+  on public.blog_categories for update to authenticated
+  using (
+    exists (
+      select 1 from public.blog_admins
+      where blog_admins.user_id = auth.uid()
+    )
+  )
+  with check (
+    exists (
+      select 1 from public.blog_admins
+      where blog_admins.user_id = auth.uid()
+    )
+  );
+
+drop policy if exists "Admins can delete blog categories" on public.blog_categories;
+create policy "Admins can delete blog categories"
+  on public.blog_categories for delete to authenticated
+  using (
+    exists (
+      select 1 from public.blog_admins
+      where blog_admins.user_id = auth.uid()
+    )
+  );
+
+grant select on public.blog_categories to anon, authenticated;
+grant insert, update, delete on public.blog_categories to authenticated;
 
 create index if not exists blog_posts_public_listing_idx
   on public.blog_posts (category, published_at desc)
