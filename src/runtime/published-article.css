@@ -1,0 +1,402 @@
+/* =====================================================================
+   published-article.css
+   Professional typography + polish for database-driven blog articles.
+   Scoped to  main.published-article--legacy  only. Pure CSS: no logic,
+   markup or behaviour is changed. Works on dark or light page themes
+   because it only uses currentColor tints (no hard-coded text colours).
+   Import AFTER admin.css:  import "./published-article.css";
+   ===================================================================== */
+
+.published-article.published-article--legacy {
+  --pa-line: rgba(128, 128, 128, 0.28);
+  --pa-tint: rgba(128, 128, 128, 0.10);
+  --pa-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+@supports (color: color-mix(in srgb, red, blue)) {
+  .published-article.published-article--legacy {
+    --pa-line: color-mix(in srgb, currentColor 16%, transparent);
+    --pa-tint: color-mix(in srgb, currentColor 7%, transparent);
+  }
+}
+
+/* ---------------------------------------------------------------
+   HERO
+   --------------------------------------------------------------- */
+.published-article.published-article--legacy .hero-left .meta-info {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.8;
+  margin-bottom: 1rem;
+}
+.published-article.published-article--legacy .hero-left h1 {
+  font-size: clamp(1.75rem, 1.15rem + 1.8vw, 2.75rem);
+  line-height: 1.12;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  margin: 0 0 1rem;
+  text-wrap: balance;
+}
+.published-article.published-article--legacy .hero-left h2 {
+  font-size: clamp(0.95rem, 0.9rem + 0.25vw, 1.1rem);
+  line-height: 1.6;
+  font-weight: 400;
+  opacity: 0.88;
+  margin: 0 0 1.5rem;
+  max-width: 62ch;
+}
+.published-article.published-article--legacy .hero-left > .author-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.published-article.published-article--legacy .author-section {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 1.5rem;
+}
+.published-article.published-article--legacy .author-avatar {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 2px var(--pa-line);
+}
+.published-article.published-article--legacy .author-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+.published-article.published-article--legacy .author-details .author-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.published-article.published-article--legacy .author-details .publish-date {
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+.published-article.published-article--legacy .hero-img,
+.published-article.published-article--legacy .hero-image-placeholder {
+  border-radius: 20px;
+}
+.published-article.published-article--legacy .hero-image-placeholder {
+  height: clamp(360px, 32vw, 520px);
+}
+.published-article.published-article--legacy .hero-img {
+  width: 100%;
+  height: clamp(360px, 32vw, 520px);
+  object-fit: cover;
+  object-position: center;
+  box-shadow: 0 28px 60px -28px rgba(0, 0, 0, 0.55);
+}
+
+/* ---------------------------------------------------------------
+   TABLE OF CONTENTS
+   --------------------------------------------------------------- */
+.published-article.published-article--legacy .bp-toc-heading {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin: 0 0 0.9rem;
+  opacity: 0.85;
+}
+.published-article.published-article--legacy .bp-toc-toggle {
+  font-size: 1rem;
+  font-weight: 600;
+}
+.published-article.published-article--legacy .bp-toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.published-article.published-article--legacy .bp-toc-list li {
+  margin: 0;
+}
+.published-article.published-article--legacy .bp-toc-list a {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  text-decoration: none;
+  border-radius: 8px;
+  opacity: 0.78;
+  transition: background-color 0.2s var(--pa-ease), opacity 0.2s var(--pa-ease),
+    box-shadow 0.2s var(--pa-ease);
+}
+.published-article.published-article--legacy .bp-toc-list a:hover {
+  opacity: 1;
+  background-color: var(--pa-tint);
+}
+.published-article.published-article--legacy .bp-toc-list a.active {
+  opacity: 1;
+  font-weight: 600;
+  background-color: var(--pa-tint);
+  box-shadow: inset 3px 0 0 currentColor;
+}
+.published-article.published-article--legacy .bp-toc-list a:focus-visible,
+.published-article.published-article--legacy .bp-toc-toggle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------
+   ARTICLE BODY: larger, more readable type
+   --------------------------------------------------------------- */
+.published-article.published-article--legacy .bp-article-body {
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem); /* ~17px -> 19px */
+  line-height: 1.85;
+}
+.published-article.published-article--legacy .bp-article-body > :first-child {
+  margin-top: 0;
+}
+.published-article.published-article--legacy .bp-article-body p {
+  margin: 0 0 1.4em;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+/* Headings: clearly larger, with breathing room and anchor offset */
+.published-article.published-article--legacy .bp-article-body h2 {
+  font-size: clamp(1.75rem, 1.35rem + 1.6vw, 2.5rem); /* 28px -> 40px */
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 2.4em 0 0.7em;
+  padding-bottom: 0.35em;
+  border-bottom: 1px solid var(--pa-line);
+  scroll-margin-top: 110px;
+  text-wrap: balance;
+}
+.published-article.published-article--legacy .bp-article-body h3 {
+  font-size: clamp(1.4rem, 1.15rem + 0.9vw, 1.85rem); /* 22px -> 30px */
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 2em 0 0.6em;
+  scroll-margin-top: 110px;
+  text-wrap: balance;
+}
+.published-article.published-article--legacy .bp-article-body h4 {
+  font-size: 1.25rem;
+  line-height: 1.4;
+  font-weight: 700;
+  margin: 1.8em 0 0.5em;
+}
+
+.published-article.published-article--legacy .bp-article-body strong,
+.published-article.published-article--legacy .bp-article-body b {
+  font-weight: 700;
+}
+
+/* Lists */
+.published-article.published-article--legacy .bp-article-body ul,
+.published-article.published-article--legacy .bp-article-body ol {
+  margin: 0 0 1.5em;
+  padding-left: 1.5em;
+}
+.published-article.published-article--legacy .bp-article-body li {
+  margin-bottom: 0.55em;
+  padding-left: 0.2em;
+}
+.published-article.published-article--legacy .bp-article-body li::marker {
+  font-weight: 700;
+}
+.published-article.published-article--legacy .bp-article-body li > ul,
+.published-article.published-article--legacy .bp-article-body li > ol {
+  margin: 0.55em 0 0.2em;
+}
+
+/* Links */
+.published-article.published-article--legacy .bp-article-body-link {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.22em;
+  transition: text-decoration-thickness 0.2s var(--pa-ease);
+}
+.published-article.published-article--legacy .bp-article-body-link:hover {
+  text-decoration-thickness: 0.15em;
+}
+
+/* Quote */
+.published-article.published-article--legacy .bp-article-body blockquote {
+  margin: 1.8em 0;
+  padding: 1.1em 1.4em;
+  font-size: 1.05em;
+  font-style: italic;
+  line-height: 1.7;
+  border-left: 4px solid currentColor;
+  border-radius: 0 12px 12px 0;
+  background: var(--pa-tint);
+}
+.published-article.published-article--legacy .bp-article-body blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+/* Media (HTML posts) */
+.published-article.published-article--legacy .bp-article-body img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.8em auto;
+  border-radius: 14px;
+}
+.published-article.published-article--legacy .bp-article-body figure {
+  margin: 1.8em 0;
+}
+.published-article.published-article--legacy .bp-article-body figure img {
+  margin: 0 auto;
+}
+.published-article.published-article--legacy .bp-article-body figcaption {
+  margin-top: 0.7em;
+  font-size: 0.875em;
+  text-align: center;
+  opacity: 0.7;
+}
+
+/* Code */
+.published-article.published-article--legacy .bp-article-body code {
+  font-size: 0.9em;
+  padding: 0.15em 0.4em;
+  border-radius: 6px;
+  background: var(--pa-tint);
+}
+.published-article.published-article--legacy .bp-article-body pre {
+  margin: 1.6em 0;
+  padding: 1.1em 1.3em;
+  overflow-x: auto;
+  font-size: 0.9em;
+  line-height: 1.65;
+  border-radius: 12px;
+  background: var(--pa-tint);
+}
+.published-article.published-article--legacy .bp-article-body pre code {
+  padding: 0;
+  background: none;
+}
+
+/* Divider + tables */
+.published-article.published-article--legacy .bp-article-body hr {
+  margin: 2.5em 0;
+  border: 0;
+  border-top: 1px solid var(--pa-line);
+}
+.published-article.published-article--legacy .bp-article-body table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 1.8em 0;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.95em;
+}
+.published-article.published-article--legacy .bp-article-body th,
+.published-article.published-article--legacy .bp-article-body td {
+  padding: 0.75em 1em;
+  text-align: left;
+  border-bottom: 1px solid var(--pa-line);
+}
+.published-article.published-article--legacy .bp-article-body th {
+  font-weight: 700;
+  background: var(--pa-tint);
+}
+
+/* ---------------------------------------------------------------
+   STUDENT REVIEWS
+   --------------------------------------------------------------- */
+.published-article.published-article--legacy .reviews-section h2 {
+  font-size: clamp(1.75rem, 1.35rem + 1.6vw, 2.5rem);
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.5rem;
+}
+.published-article.published-article--legacy .rating-score {
+  font-size: clamp(3rem, 2.4rem + 2vw, 4rem);
+  font-weight: 800;
+  line-height: 1;
+}
+.published-article.published-article--legacy .rating-stars {
+  letter-spacing: 0.12em;
+}
+.published-article.published-article--legacy .rating-label {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+.published-article.published-article--legacy .bar-track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+}
+.published-article.published-article--legacy .bar-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+.published-article.published-article--legacy .star-label,
+.published-article.published-article--legacy .percentage-label {
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+.published-article.published-article--legacy .reviews-grid {
+  gap: 1.25rem;
+}
+.published-article.published-article--legacy .review-item-card {
+  border-radius: 16px;
+  transition: transform 0.25s var(--pa-ease), box-shadow 0.25s var(--pa-ease);
+}
+.published-article.published-article--legacy .review-item-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.55);
+}
+.published-article.published-article--legacy .user-text-initials {
+  font-weight: 700;
+}
+.published-article.published-article--legacy .user-meta-info h4 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+.published-article.published-article--legacy .review-date-stamp,
+.published-article.published-article--legacy .feedback-interaction-bar {
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+.published-article.published-article--legacy .review-body-text {
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+/* ---------------------------------------------------------------
+   RESPONSIVE + ACCESSIBILITY
+   --------------------------------------------------------------- */
+@media (max-width: 640px) {
+  .published-article.published-article--legacy .hero-img,
+  .published-article.published-article--legacy .hero-image-placeholder {
+    height: 260px;
+  }
+  .published-article.published-article--legacy .bp-article-body {
+    line-height: 1.75;
+  }
+  .published-article.published-article--legacy .bp-article-body h2 {
+    margin-top: 2em;
+  }
+  .published-article.published-article--legacy .bp-article-body blockquote {
+    padding: 0.9em 1.1em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .published-article.published-article--legacy *,
+  .published-article.published-article--legacy *::before,
+  .published-article.published-article--legacy *::after {
+    transition: none !important;
+  }
+  .published-article.published-article--legacy .review-item-card:hover {
+    transform: none;
+  }
+}

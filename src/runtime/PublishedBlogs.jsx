@@ -529,7 +529,8 @@ import { Link, useLocation, useParams } from "react-router-dom";
 import PageFrame from "./PageFrame.jsx";
 import { SiteHeader } from "./SiteChrome.jsx";
 import { isSupabaseConfigured, supabase } from "./supabase.js";
-import "./admin.css";
+// import "./admin.css";
+import "./published-article.css";
 
 const BLOG_PAGE_STYLES = [
   { href: "/blogs/Blog-main.css" },
