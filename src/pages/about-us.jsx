@@ -492,7 +492,7 @@ export default function Page() {
           </div>
         </section>
         {" "}
-        <section className="about-faculty">
+        {/* <section className="about-faculty">
           <h1 id="aboutpage-head-four">
             <u>
               Our Teams
@@ -780,7 +780,7 @@ export default function Page() {
               </ul>
             </div>
           </div>
-        </section>
+        </section> */}
         {" "}
         <a href="https://wa.me/919977723584?text=Hi%20I%20need%20help" className="whatsapp-float" id="whatsappButton" target="_blank">
           {" "}
