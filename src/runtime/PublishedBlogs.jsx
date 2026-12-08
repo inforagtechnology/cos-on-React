@@ -1144,7 +1144,7 @@ export function PublishedBlogIndex() {
                     <h2 className="card-title">
                       <HighlightedBlogTitle title={post.title} />
                     </h2>
-                    {post.excerpt && <p className="published-blog-card__excerpt">{post.excerpt}</p>}
+                    {/* {post.excerpt && <p className="published-blog-card__excerpt">{post.excerpt}</p>} */}
                   </div>
                 </Link>
               ))}
