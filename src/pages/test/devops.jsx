@@ -41,7 +41,7 @@ export default function Page() {
             <div className="nav-image">
               {"\n                         "}
               <Link to="/">
-                <img src="../img/cos-white-logo.webp" alt="Code OF School" />
+                <img src="/img/g2.png" alt="Code OF School" />
               </Link>
               {"\n                    "}
             </div>
@@ -1654,7 +1654,7 @@ export default function Page() {
           <div className="footer-inforag">
             {"\n                    "}
             <div className="footer-image">
-              <img src="../img/cos-white-logo.webp" alt="Code OF School" />
+              <img src="/img/g2.png" alt="Code OF School" />
             </div>
             {"\n                    "}
             <div className="footer-dis">

@@ -195,7 +195,7 @@ export default function Page() {
             <div className="footer-image">
               <Link to="/">
                 {" "}
-                <img src="../../img/cos-white-logo.webp" alt="Code of School Logo" />
+                <img src="/img/g2.png" alt="Code of School Logo" />
               </Link>
             </div>
             {" "}
@@ -1015,9 +1015,7 @@ export default function Page() {
         <div className="footer-parttwo">
           <h3>
             {"Copyright © 2025 "}
-            <a href="https://inforag.com/" target="_blank">
-              Inforag Technology
-            </a>
+            Code of School
             {" All rights reserved"}
           </h3>
         </div>

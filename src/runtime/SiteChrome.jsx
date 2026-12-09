@@ -18,7 +18,7 @@ export function SiteHeader() {
         <nav>
           <div className="nav-image">
             <Link to="/">
-              <img src="/img/cos-white-logo.webp" alt="Code Of School" />
+              <img src="/img/g2.png" alt="Code Of School" />
             </Link>
           </div>
           <div className="nav-pg">
@@ -76,7 +76,7 @@ export function SiteFooter({ className = "" }) {
         <div className="footer-inforag">
           <div className="footer-image">
             <Link to="/">
-              <img src="/img/cos-white-logo.webp" alt="Code Of School Logo" />
+              <img src="/img/g2.png" alt="Code Of School Logo" />
             </Link>
           </div>
           <div className="footer-dis">
@@ -199,7 +199,7 @@ export function SiteFooter({ className = "" }) {
 
       <div className="footer-parttwo">
         <h3>
-          Copyright © 2025 <a href="https://inforag.com/" target="_blank" rel="noreferrer">Inforag Technology</a>
+          Copyright © 2025 Code of School
           {" "}All rights reserved
         </h3>
       </div>

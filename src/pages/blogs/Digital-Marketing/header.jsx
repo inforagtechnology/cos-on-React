@@ -20,7 +20,7 @@ export default function Page() {
         <nav>
           <div className="nav-image">
             <Link to="/">
-              <img src="../../img/cos-white-logo.webp" alt="Company Logo" />
+              <img src="/img/g2.png" alt="Company Logo" />
             </Link>
           </div>
           {" "}

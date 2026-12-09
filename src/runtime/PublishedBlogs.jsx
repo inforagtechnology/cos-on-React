@@ -456,7 +456,7 @@
 //             <h1>{post.title}</h1>
 //             {post.excerpt && <h2 className="published-article__summary">{post.excerpt}</h2>}
 //             <div className="author-section">
-//               <img className="author-avatar" src="/img/cos-white-logo.webp" alt="Code Of School" />
+//               <img className="author-avatar" src="/img/g2.png" alt="Code Of School" />
 //               <div className="author-details">
 //                 <span className="author-name">Published by Code Of School</span>
 //                 <span className="publish-date">{publishedDate}</span>
@@ -536,6 +536,8 @@ const BLOG_PAGE_STYLES = [
   { href: "/blogs/Blog-main.css" },
   { href: "/header-footer.css" },
 ];
+
+const BLOG_POSTS_PER_PAGE = 9;
 
 const BLOG_ARTICLE_STYLES = [
   { href: "/header-footer.css" },
@@ -1032,6 +1034,7 @@ export function PublishedBlogIndex() {
   const [posts, setPosts] = useState([]);
   const [categories, setCategories] = useState([]);
   const [category, setCategory] = useState("all");
+  const [currentPage, setCurrentPage] = useState(1);
   const [status, setStatus] = useState("loading");
 
   useEffect(() => {
@@ -1085,6 +1088,13 @@ export function PublishedBlogIndex() {
         ),
       ];
 
+  const totalPages = Math.ceil(visiblePosts.length / BLOG_POSTS_PER_PAGE);
+  const pagePosts = visiblePosts.slice(
+    (currentPage - 1) * BLOG_POSTS_PER_PAGE,
+    currentPage * BLOG_POSTS_PER_PAGE
+  );
+  const firstVisiblePost = (currentPage - 1) * BLOG_POSTS_PER_PAGE + 1;
+  const lastVisiblePost = Math.min(currentPage * BLOG_POSTS_PER_PAGE, visiblePosts.length);
   const canonical = `${window.location.origin}/blogs`;
   return (
     <BlogLayout
@@ -1106,7 +1116,10 @@ export function PublishedBlogIndex() {
             <button
               className={`tag-pill${category === value ? " active" : ""}`}
               key={value}
-              onClick={() => setCategory(value)}
+              onClick={() => {
+                setCategory(value);
+                setCurrentPage(1);
+              }}
               type="button"
             >
               {label}
@@ -1122,9 +1135,11 @@ export function PublishedBlogIndex() {
         )}
         {visiblePosts.length > 0 && (
           <>
-            <p className="results-counter">Showing {visiblePosts.length} articles</p>
+            <p className="results-counter">
+              Showing {firstVisiblePost}–{lastVisiblePost} of {visiblePosts.length} articles
+            </p>
             <div className="blog-grid">
-              {visiblePosts.map((post) => (
+              {pagePosts.map((post) => (
                 <Link
                   className="blog-card blog-card-link published-blog-card"
                   key={post.id || `${post.category}-${post.slug}`}
@@ -1149,6 +1164,25 @@ export function PublishedBlogIndex() {
                 </Link>
               ))}
             </div>
+            {totalPages > 1 && (
+              <nav className="blog-pagination" aria-label="Blog pages">
+                <button
+                  type="button"
+                  onClick={() => setCurrentPage((page) => page - 1)}
+                  disabled={currentPage === 1}
+                >
+                  Previous
+                </button>
+                <span aria-live="polite">Page {currentPage} of {totalPages}</span>
+                <button
+                  type="button"
+                  onClick={() => setCurrentPage((page) => page + 1)}
+                  disabled={currentPage === totalPages}
+                >
+                  Next
+                </button>
+              </nav>
+            )}
           </>
         )}
       </main>

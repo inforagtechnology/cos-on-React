@@ -53,7 +53,7 @@ export default function Footer({ className = "" }) {
             <img
               alt="Code Of School"
               className="tw-h-16 tw-w-auto tw-object-contain"
-              src="/img/cos-white-logo.webp"
+              src="/img/g2.png"
             />
           </Link>
           <p className="tw-mt-5 tw-max-w-sm tw-text-base tw-leading-7 tw-text-white">
@@ -155,9 +155,7 @@ export default function Footer({ className = "" }) {
 
       <div className="tw-relative tw-border-t tw-border-white/10 tw-bg-black/20 tw-px-5 tw-py-5 tw-text-center tw-text-base tw-text-white">
         Copyright © 2025{" "}
-        <a className="tw-text-white tw-no-underline hover:tw-text-white" href="https://inforag.com/" rel="noreferrer" target="_blank">
-          Inforag Technology
-        </a>
+        Code of School
         . All rights reserved.
       </div>
     </footer>

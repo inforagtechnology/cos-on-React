@@ -38,7 +38,7 @@ export default function Page() {
           <nav>
             <div className="nav-image">
               <a href="#home">
-                <img src="./img/cos-white-logo.webp" alt="Company Logo" />
+                <img src="/img/g2.png" alt="Company Logo" />
               </a>
             </div>
             {" "}

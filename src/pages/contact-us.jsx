@@ -47,7 +47,7 @@ export default function Page() {
           <nav>
             <div className="nav-image">
               <Link to="/">
-                <img src="./img/cos-white-logo.webp" alt="Company Logo" />
+                <img src="/img/g2.png" alt="Company Logo" />
               </Link>
             </div>
             {" "}
@@ -344,11 +344,11 @@ export default function Page() {
                   </svg>
                 </a>
                 {" "}
-                <a href="#">
+                {/* <a href="#">
                   <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" className="bi bi-twitter-x" viewBox="0 0 16 16">
                     <path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"></path>
                   </svg>
-                </a>
+                </a> */}
               </div>
             </div>
             {" "}
@@ -508,7 +508,7 @@ export default function Page() {
               <div className="footer-image">
                 <Link to="/">
                   {" "}
-                  <img src="./img/cos-white-logo.webp" alt="Code of School Logo" />
+                  <img src="/img/g2.png" alt="Code of School Logo" />
                 </Link>
               </div>
               {" "}
@@ -1330,9 +1330,7 @@ export default function Page() {
       <div className="footer-parttwo">
         <h3>
           {"Copyright © 2025 "}
-          <a href="https://inforag.com/" target="_blank">
-            Inforag Technology
-          </a>
+          Code of School
           {" All rights reserved"}
         </h3>
       </div>

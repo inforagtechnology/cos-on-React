@@ -32,7 +32,8 @@ nav {
 }
 
 .nav-image {
-    width: 10%;
+    width: auto;
+    min-width: 220px;
     display: flex;
     align-items: center;
     justify-content: flex-start;
@@ -42,9 +43,12 @@ nav {
 
 /* FOR IMAGE OF NAV BAR */
 .nav-image img {
+    display: block;
+    width: 220px;
     height: 70px;
     max-height: 70px;
-    width: auto;
+    object-fit: contain;
+    object-position: left center;
 }
 
 /* PAGES LIKE HOME ABOUTUS */
@@ -437,10 +441,12 @@ nav {
 
     .nav-image {
         width: auto;
+        min-width: 180px;
         /* Adjusted width */
     }
 
     .nav-image img {
+        width: 180px;
         height: 50px;
         max-height: 50px;
     }
@@ -500,11 +506,13 @@ nav {
 
     .nav-image {
         width: auto;
+        min-width: 150px;
         flex-grow: 1;
         /* Allow image to take available space */
     }
 
     .nav-image img {
+        width: 150px;
         height: 45px;
         /* Smaller logo for mobile */
         max-height: 45px;
@@ -569,6 +577,7 @@ nav {
     }
 
     .nav-image img {
+        width: 130px;
         height: 40px;
         max-height: 40px;
     }
@@ -752,10 +761,10 @@ footer::after {
   margin: 1.25rem 0rem;
 }
 .footer-image img {
-    /* width: 50%; */
-    width:  135px;
-  height:auto;
+    width: 220px;
+  height:70px;
   object-fit: contain;
+  object-position: left center;
   filter: brightness(1.05);
 }
 
@@ -1187,7 +1196,7 @@ footer::after {
 @media (max-width: 480px) {
   .footer-logo a { width: 34px; height: 34px; border-radius: 8px; }
 
-  .footer-image img { height: 100px;width: 100%; }
+  .footer-image img { height: 50px; width: 180px; }
 }
 .footer-coures a{
     display:inline-block

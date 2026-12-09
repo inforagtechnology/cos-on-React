@@ -19,7 +19,7 @@ export default function Header() {
           <img
             alt="Code Of School"
             className="tw-h-14 tw-w-auto tw-object-contain"
-            src="/img/cos-white-logo.webp"
+            src="/img/g2.png"
           />
         </Link>
 

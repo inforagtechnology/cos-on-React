@@ -1072,6 +1072,10 @@
   padding: 100px 20px 64px;
 }
 
+.published-blog-index .blog-header {
+  margin-top: 40px;
+}
+
 .published-blog-index__intro {
   max-width: 700px;
   margin: -10px 0 26px;

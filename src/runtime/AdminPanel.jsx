@@ -428,7 +428,7 @@ export default function AdminPanel() {
       <main className="admin-setup">
         <div className="admin-setup__card">
           <Link className="admin-brand" to="/">
-            <img className="admin-brand__logo" src="/img/cos-white-logo.webp" alt="Code Of School" />
+            <img className="admin-brand__logo" src="/img/g2.png" alt="Code Of School" />
             <span>
               <strong>Code Of School</strong>
               <small>Content administration</small>
@@ -452,7 +452,7 @@ export default function AdminPanel() {
       <main className="admin-login">
         <form className="admin-login__card" onSubmit={handleSignIn}>
           <Link className="admin-brand" to="/">
-            <img className="admin-brand__logo" src="/img/cos-white-logo.webp" alt="Code Of School" />
+            <img className="admin-brand__logo" src="/img/g2.png" alt="Code Of School" />
             <span>
               <strong>Code Of School</strong>
               <small>Content administration</small>
@@ -488,7 +488,7 @@ on conflict (user_id) do nothing;`;
       <main className="admin-login">
         <section className="admin-login__card">
           <Link className="admin-brand" to="/">
-            <img className="admin-brand__logo" src="/img/cos-white-logo.webp" alt="Code Of School" />
+            <img className="admin-brand__logo" src="/img/g2.png" alt="Code Of School" />
             <span>
               <strong>Code Of School</strong>
               <small>Content administration</small>
@@ -523,7 +523,7 @@ on conflict (user_id) do nothing;`;
     <main className="admin-dashboard">
       <header className="admin-topbar">
         <Link className="admin-brand" to="/">
-          <img className="admin-brand__logo" src="/img/cos-white-logo.webp" alt="Code Of School" />
+          <img className="admin-brand__logo" src="/img/g2.png" alt="Code Of School" />
           <span>
             <strong>Code Of School</strong>
             <small>Blog admin</small>
