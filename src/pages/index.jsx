@@ -215,51 +215,11 @@ export default function Page() {
         </div>
         {" "}
         {" "}
-        <section className="hero-section">
-          <div className="home-part-one">
-            <div className="content-first-home-page">
-              <p id="home-para-one">
-                Training 20,000+ Students to Succeed in Tech
-              </p>
-            </div>
-            {" "}
-           <div className="home-head-one-content">
-  <h1 id="home-head-one">
-    {"Bridging the Gap Between Learning and Industry in "}
-    <span>
-      {" Digital Marketing, "}
-    </span>
-    <span>
-      {" Full Stack Development "}
-    </span>
-    {" & "}
-    <span>
-      {" AI & Automation "}
-    </span>
-  </h1>
-</div>
-            {" "}
-            <div>
-              <p id="home-para-two">
-                {"Welcome to Code Of School. We provide Digital Marketing and Full Stack Development courses through practical training, real-world projects, and career-focused guidance from experienced industry professionals. "}
-              </p>
-            </div>
-            {" "}
-            <a href="./contact-us.html" target="_blank">
-              {" "}
-              <button id="home-button-one">
-                {" Get Started\u00a0 "}
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" className="bi bi-arrow-up-right" viewBox="0 0 16 16">
-                  <path fillRule="evenodd" d="M14 2.5a.5.5 0 0 0-.5-.5h-6a.5.5 0 0 0 0 1h4.793L2.146 13.146a.5.5 0 0 0 .708.708L13 3.707V8.5a.5.5 0 0 0 1 0z"></path>
-                </svg>
-              </button>
-              {" "}
-            </a>
-          </div>
-        </section>
+     
         <section className="scholarship-section">
           <div className="scholarship-container">
             <div className="scholarship-copy">
+              
               <span className="scholarship-badge">
                 Scholarship-Based Learning Initiative
               </span>
@@ -283,6 +243,16 @@ export default function Page() {
                 Scholarships based on performance in our scholarship test. Terms and eligibility apply.
               </p>
             </div>
+             <a href="./contact-us.html" target="_blank">
+              {" "}
+              <button id="home-button-one">
+                {" Get Started\u00a0 "}
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" className="bi bi-arrow-up-right" viewBox="0 0 16 16">
+                  <path fillRule="evenodd" d="M14 2.5a.5.5 0 0 0-.5-.5h-6a.5.5 0 0 0 0 1h4.793L2.146 13.146a.5.5 0 0 0 .708.708L13 3.707V8.5a.5.5 0 0 0 1 0z"></path>
+                </svg>
+              </button>
+              {" "}
+            </a>
           </div>
         </section>
         {" "}
