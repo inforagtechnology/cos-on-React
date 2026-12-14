@@ -6,6 +6,7 @@ const navigation = [
   { to: "/about-us", label: "About Us" },
   { to: "/course", label: "Courses" },
   { to: "/placement", label: "Our Placements" },
+  { to: "/blogs", label: "Blog" },
   { to: "/contact-us", label: "Contact Us" },
 ];
 

@@ -215,6 +215,183 @@
     }
 }
 
+.home-career-path {
+    padding: 76px 0;
+}
+
+.home-career-path > .container {
+    width: 100%;
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.home-career-path .text-center {
+    margin-bottom: 38px !important;
+}
+
+.home-career-path .section-title {
+    margin: 0 0 12px;
+    font-size: clamp(32px, 4vw, 46px);
+    font-weight: 800;
+    line-height: 1.15;
+    color: #fff;
+}
+
+.home-career-path .section-subtitle {
+    max-width: 620px;
+    margin: 0 auto;
+    color: #c3c9df;
+    font-size: 17px;
+    line-height: 1.65;
+}
+
+.home-career-path .learning-format-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    max-width: 1100px;
+    padding: 0;
+}
+
+.home-career-path .learning-format-col {
+    min-width: 0;
+    max-width: none;
+}
+
+.home-career-path .learning-format-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: linear-gradient(145deg, rgba(20, 24, 50, 0.96), rgba(8, 10, 26, 0.98));
+    border: 1px solid rgba(148, 163, 255, 0.2);
+    border-radius: 22px;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.3);
+}
+
+.home-career-path .learning-format-card:hover {
+    border-color: rgba(129, 140, 248, 0.65);
+    box-shadow: 0 24px 52px rgba(0, 0, 0, 0.4);
+}
+
+.home-career-path .card-img {
+    display: block;
+    width: 100%;
+    height: 250px;
+    padding: 0;
+    border-radius: 0;
+    object-fit: cover;
+}
+
+.home-career-path .card-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 28px;
+    background: transparent;
+    color: #e2e8f0;
+}
+
+.home-career-path .card-title {
+    margin: 0 0 16px;
+    color: #fcd34d;
+    font-size: clamp(22px, 2.4vw, 28px);
+    font-weight: 750;
+    line-height: 1.3;
+}
+
+.home-career-path .meta-info {
+    display: grid;
+    gap: 9px;
+    width: 100%;
+    margin: 0 0 18px;
+    padding: 13px 15px;
+    border: 1px solid rgba(148, 163, 255, 0.12);
+    border-radius: 12px;
+    background: rgba(99, 102, 241, 0.08);
+    color: #d3d9ef;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.home-career-path .meta-info i {
+    margin-right: 7px;
+    color: #fcd34d;
+}
+
+.home-career-path .description {
+    margin: 0 0 18px;
+    color: #c3c9df;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.home-career-path .features-list {
+    width: 100%;
+    margin: 0 0 24px;
+    padding: 0;
+    list-style: none;
+}
+
+.home-career-path .features-list li {
+    padding: 7px 0 7px 25px;
+    color: #e2e8f0;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.home-career-path .features-list li::before {
+    left: 0;
+    color: #fcd34d;
+}
+
+.home-career-path .view-more-btn {
+    margin-top: auto;
+    padding: 12px 22px;
+    border: 1px solid rgba(252, 211, 77, 0.55);
+    background: linear-gradient(110deg, #f97316, #fbbf24);
+    color: #111827;
+}
+
+.home-career-path .view-more-btn:hover {
+    background: linear-gradient(110deg, #fb923c, #fcd34d);
+    color: #111827;
+}
+
+@media (max-width: 768px) {
+    .home-career-path {
+        padding: 56px 0;
+    }
+
+    .home-career-path .learning-format-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 22px;
+    }
+
+    .home-career-path .text-center {
+        margin-bottom: 28px !important;
+    }
+
+    .home-career-path .card-img {
+        height: 220px;
+    }
+}
+
+@media (max-width: 480px) {
+    .home-career-path > .container {
+        padding: 0 16px;
+    }
+
+    .home-career-path .card-content {
+        padding: 22px;
+    }
+
+    .home-career-path .meta-info {
+        font-size: 11px;
+    }
+}
+
 
  /* broucher css */
  .brochure-container {
@@ -378,12 +555,51 @@
  .scholarship-section {
      padding: 64px 20px;
      color: #fff;
-     background: radial-gradient(circle at center, rgba(51, 74, 204, 0.62) 0%, #000 68%);
+     position: relative;
+     isolation: isolate;
+     overflow: hidden;
+     background: #050510;
+ }
+
+ .features-benefits-section {
+     position: relative;
+     isolation: isolate;
+     overflow: hidden;
+     background: #050510;
+ }
+
+ .home-career-path {
+     position: relative;
+     isolation: isolate;
+     overflow: hidden;
+     background: #050510;
+ }
+
+ .scholarship-section::before,
+ .features-benefits-section::before,
+ .home-career-path::before {
+     content: "";
+     position: absolute;
+     inset: 0;
+     z-index: 0;
+     background-image:
+         linear-gradient(rgba(99, 102, 241, 0.06) 1px, transparent 1px),
+         linear-gradient(90deg, rgba(99, 102, 241, 0.06) 1px, transparent 1px);
+     background-size: 60px 60px;
+     pointer-events: none;
+ }
+
+ .features-benefits-section > *,
+ .home-career-path > * {
+     position: relative;
+     z-index: 1;
  }
 
  .scholarship-container {
      max-width: 1000px;
      margin: 0 auto;
+     position: relative;
+     z-index: 1;
      display: flex;
      flex-direction: column;
      align-items: center;
@@ -397,7 +613,7 @@
 
  .scholarship-badge {
      display: inline-block;
-     margin-bottom: 18px;
+     margin: 18px 0;
      padding: 8px 14px;
      border: 1px solid rgba(252, 211, 77, 0.35);
      border-radius: 999px;
@@ -496,6 +712,59 @@
 
      .scholarship-description {
          font-size: 14px;
+     }
+ }
+
+ .fs-stats-section {
+     position: relative;
+     isolation: isolate;
+     overflow: hidden;
+     padding: 56px 20px 60px;
+     background: #050510;
+ }
+
+ .fs-stats-section::before {
+     content: "";
+     position: absolute;
+     inset: 0;
+     z-index: 0;
+     background-image:
+         linear-gradient(rgba(99, 102, 241, 0.06) 1px, transparent 1px),
+         linear-gradient(90deg, rgba(99, 102, 241, 0.06) 1px, transparent 1px);
+     background-size: 60px 60px;
+     pointer-events: none;
+ }
+
+ .fs-stats-section > * {
+     position: relative;
+     z-index: 1;
+ }
+
+ .fs-stats-section .fs-header {
+     margin: 0 auto 24px;
+ }
+
+ .fs-stats-section .fs-header h2 {
+     margin: 0 0 14px;
+ }
+
+ .fs-stats-section .fs-header p {
+     margin: 0;
+ }
+
+ .fs-stats-section .stats-container {
+     margin: 0 auto;
+     border: 1px solid rgba(148, 163, 255, 0.2);
+     background: linear-gradient(145deg, rgba(20, 24, 50, 0.96), rgba(8, 10, 26, 0.98));
+ }
+
+ @media (max-width: 768px) {
+     .fs-stats-section {
+         padding: 42px 16px 48px;
+     }
+
+     .fs-stats-section .fs-header {
+         margin-bottom: 18px;
      }
  }
 
@@ -846,6 +1115,78 @@
 
      .faq-container p {
          font-size: 15px;
+     }
+ }
+
+ .faq-section.home-faq-section {
+     padding: 64px clamp(16px, 4vw, 36px);
+     background-color: #050510;
+     background-image:
+         linear-gradient(rgba(99, 102, 241, 0.06) 1px, transparent 1px),
+         linear-gradient(90deg, rgba(99, 102, 241, 0.06) 1px, transparent 1px);
+     background-size: 60px 60px;
+ }
+
+ .home-faq-section .faq-container {
+     max-width: 960px;
+     margin: 0 auto;
+     padding: clamp(24px, 4vw, 48px);
+     border: 1px solid rgba(148, 163, 255, 0.2);
+     border-radius: 22px;
+     background: linear-gradient(145deg, rgba(20, 24, 50, 0.96), rgba(8, 10, 26, 0.98));
+     box-shadow: 0 20px 48px rgba(0, 0, 0, 0.35);
+ }
+
+ .home-faq-section .faq-container h2 {
+     margin: 0 0 30px;
+     color: #fff;
+     font-size: clamp(28px, 4vw, 40px);
+     line-height: 1.2;
+ }
+
+ .home-faq-section .faq-container details {
+     margin-bottom: 12px;
+     padding: 18px 22px;
+     border: 1px solid rgba(148, 163, 255, 0.18);
+     border-radius: 14px;
+     background: rgba(255, 255, 255, 0.035);
+     transition: border-color 0.2s ease, background-color 0.2s ease;
+ }
+
+ .home-faq-section .faq-container details:last-child {
+     margin-bottom: 0;
+ }
+
+ .home-faq-section .faq-container details[open] {
+     border-color: rgba(252, 211, 77, 0.4);
+     background: rgba(99, 102, 241, 0.08);
+ }
+
+ .home-faq-section .faq-container summary {
+     color: #f8fafc;
+     line-height: 1.5;
+ }
+
+ .home-faq-section .faq-container summary::after {
+     color: #fcd34d;
+ }
+
+ .home-faq-section .faq-container p {
+     margin-bottom: 0;
+     color: #c3c9df;
+ }
+
+ @media (max-width: 768px) {
+     .faq-section.home-faq-section {
+         padding: 48px 16px;
+     }
+
+     .home-faq-section .faq-container {
+         padding: 24px;
+     }
+
+     .home-faq-section .faq-container details {
+         padding: 16px;
      }
  }
 

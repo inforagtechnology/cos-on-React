@@ -12,7 +12,13 @@ import { runScripts } from "./scripts.js";
  *  - scripts: the page's original scripts, run after the page is rendered
  * The page body is shown only after its stylesheets have loaded, like a normal page load (no flash of unstyled content).
  */
-export default function PageFrame({ head, styles = [], scripts = [], children }) {
+export default function PageFrame({
+  head,
+  styles = [],
+  scripts = [],
+  children,
+  includeBlogFooter = true,
+}) {
   // on the server (tools/verify.mjs, prerendering) there is no CSS to wait for, so the markup renders straight away
   const [ready, setReady] = useState(typeof window === "undefined");
   const { hash, pathname } = useLocation();
@@ -48,7 +54,7 @@ export default function PageFrame({ head, styles = [], scripts = [], children })
   return (
     <>
       {head}
-      {ready && isBlogPage ? (
+      {ready && isBlogPage && includeBlogFooter ? (
         <div className="blog-page-frame">
           {children}
           <SiteFooter className="blog-page-shared-footer" />
@@ -67,6 +73,8 @@ function BlogNavigationLinks() {
       document.querySelectorAll("nav a, .nav-page a, .mobile-nav-page a")
     ).filter((anchor) => /^our placements?$/i.test(anchor.textContent.trim()));
     const hosts = placementLinks.flatMap((anchor) => {
+      const list = anchor.closest(".nav-page, .mobile-nav-page");
+      if (!list || list.querySelector('a[href="/blogs"]')) return [];
       const item = anchor.closest("li");
       if (!item) return [];
       const host = document.createElement("li");

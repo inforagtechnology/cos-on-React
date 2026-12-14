@@ -531,7 +531,7 @@ import { SiteHeader } from "./SiteChrome.jsx";
 import { isSupabaseConfigured, supabase } from "./supabase.js";
 // import "./admin.css";
 import "./published-article.css";
-
+import { FeaturedSlider, CategoryPanel, PostCard, RelatedArticles } from "./BlogRedesign.jsx";
 const BLOG_PAGE_STYLES = [
   { href: "/blogs/Blog-main.css" },
   { href: "/header-footer.css" },
@@ -543,16 +543,6 @@ const BLOG_ARTICLE_STYLES = [
   { href: "/header-footer.css" },
   { href: "/blogs/style.css" },
 ];
-
-/* ------------------------------------------------------------------ */
-/* Article page settings (same look as digital-marketing-career-bba)   */
-/* ------------------------------------------------------------------ */
-const ARTICLE_AUTHOR = {
-  name: "Content Expert",
-  role: "Digital marketing and Tech Career Experts",
-  avatar:
-    "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80",
-};
 
 // Set to false to hide the "Student Reviews" block under every article.
 const SHOW_REVIEWS = true;
@@ -834,84 +824,84 @@ function renderInline(text) {
 }
 
 const ARTICLE_HTML_TAGS = new Set([
-    "p", "br", "strong", "b", "em", "i", "u", "s", "del",
-    "h1", "h2", "h3", "h4", "ul", "ol", "li", "blockquote",
-    "a", "img", "figure", "figcaption", "pre", "code", "hr",
-    "div", "span", "table", "thead", "tbody", "tr", "th", "td",
+  "p", "br", "strong", "b", "em", "i", "u", "s", "del",
+  "h1", "h2", "h3", "h4", "ul", "ol", "li", "blockquote",
+  "a", "img", "figure", "figcaption", "pre", "code", "hr",
+  "div", "span", "table", "thead", "tbody", "tr", "th", "td",
 ]);
 const BLOCKED_HTML_TAGS = new Set([
-    "script", "style", "iframe", "object", "embed", "svg", "math",
-    "form", "input", "button", "textarea", "select", "option",
+  "script", "style", "iframe", "object", "embed", "svg", "math",
+  "form", "input", "button", "textarea", "select", "option",
 ]);
 const HTML_CONTENT_RE = /<\/?(?:p|br|strong|b|em|i|h[1-4]|ul|ol|li|blockquote|a|img|figure|figcaption|pre|code|hr|div|span|table|thead|tbody|tr|th|td)\b/i;
 
 function renderHtmlContent(content) {
-    if (typeof DOMParser === "undefined") return null;
+  if (typeof DOMParser === "undefined") return null;
 
-    const parsed = new DOMParser().parseFromString(content, "text/html");
-    const headings = [];
-    let headingIndex = 0;
+  const parsed = new DOMParser().parseFromString(content, "text/html");
+  const headings = [];
+  let headingIndex = 0;
 
-    function renderNode(node, key) {
-      if (node.nodeType === Node.TEXT_NODE) return node.nodeValue;
-      if (node.nodeType !== Node.ELEMENT_NODE) return null;
+  function renderNode(node, key) {
+    if (node.nodeType === Node.TEXT_NODE) return node.nodeValue;
+    if (node.nodeType !== Node.ELEMENT_NODE) return null;
 
-      const tag = node.tagName.toLowerCase();
-      if (BLOCKED_HTML_TAGS.has(tag)) return null;
+    const tag = node.tagName.toLowerCase();
+    if (BLOCKED_HTML_TAGS.has(tag)) return null;
 
-      const children = Array.from(node.childNodes)
-        .map((child, index) => renderNode(child, `${key}-${index}`))
-        .filter((child) => child !== null);
+    const children = Array.from(node.childNodes)
+      .map((child, index) => renderNode(child, `${key}-${index}`))
+      .filter((child) => child !== null);
 
-      if (tag === "img") {
-        const src = node.getAttribute("src")?.trim() || "";
-        if (!/^(https:\/\/|\/(?!\/))/i.test(src)) return null;
-        return createElement("img", {
-          key,
-          src,
-          alt: node.getAttribute("alt") || "",
-          loading: "lazy",
-        });
-      }
-
-      if (tag === "a") {
-        const href = node.getAttribute("href")?.trim() || "";
-        if (!SAFE_HREF_RE.test(href)) return children;
-        const external = /^https?:\/\//i.test(href);
-        const props = {
-          key,
-          className: "bp-article-body-link",
-          ...(external ? { target: "_blank", rel: "noopener noreferrer" } : {}),
-        };
-        return href.startsWith("/") && !href.startsWith("//")
-          ? createElement(Link, { ...props, to: href }, ...children)
-          : createElement("a", { ...props, href }, ...children);
-      }
-
-      if (!ARTICLE_HTML_TAGS.has(tag)) return children;
-
-      const isHeading = ["h1", "h2", "h3", "h4"].includes(tag);
-      if (!isHeading) return createElement(tag, { key }, ...children);
-
-      headingIndex += 1;
-      const id = (node.textContent || "")
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-|-$/g, "");
-      const heading = {
-        id: `${id || "section"}-${headingIndex}`,
-        text: stripMarkdown(node.textContent || ""),
-        type: tag === "h3" || tag === "h4" ? "subheading" : "heading",
-      };
-      headings.push(heading);
-      return createElement(tag === "h1" ? "h2" : tag, { key, id: heading.id }, ...children);
+    if (tag === "img") {
+      const src = node.getAttribute("src")?.trim() || "";
+      if (!/^(https:\/\/|\/(?!\/))/i.test(src)) return null;
+      return createElement("img", {
+        key,
+        src,
+        alt: node.getAttribute("alt") || "",
+        loading: "lazy",
+      });
     }
 
-    const nodes = Array.from(parsed.body.childNodes)
-      .map((node, index) => renderNode(node, `html-${index}`))
-      .filter((node) => node !== null);
+    if (tag === "a") {
+      const href = node.getAttribute("href")?.trim() || "";
+      if (!SAFE_HREF_RE.test(href)) return children;
+      const external = /^https?:\/\//i.test(href);
+      const props = {
+        key,
+        className: "bp-article-body-link",
+        ...(external ? { target: "_blank", rel: "noopener noreferrer" } : {}),
+      };
+      return href.startsWith("/") && !href.startsWith("//")
+        ? createElement(Link, { ...props, to: href }, ...children)
+        : createElement("a", { ...props, href }, ...children);
+    }
 
-    return { nodes, headings };
+    if (!ARTICLE_HTML_TAGS.has(tag)) return children;
+
+    const isHeading = ["h1", "h2", "h3", "h4"].includes(tag);
+    if (!isHeading) return createElement(tag, { key }, ...children);
+
+    headingIndex += 1;
+    const id = (node.textContent || "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
+    const heading = {
+      id: `${id || "section"}-${headingIndex}`,
+      text: stripMarkdown(node.textContent || ""),
+      type: tag === "h3" || tag === "h4" ? "subheading" : "heading",
+    };
+    headings.push(heading);
+    return createElement(tag === "h1" ? "h2" : tag, { key, id: heading.id }, ...children);
+  }
+
+  const nodes = Array.from(parsed.body.childNodes)
+    .map((node, index) => renderNode(node, `html-${index}`))
+    .filter((node) => node !== null);
+
+  return { nodes, headings };
 }
 
 /* ------------------------------------------------------------------ */
@@ -1079,14 +1069,14 @@ export function PublishedBlogIndex() {
 
   const visiblePosts = category === "all"
     ? [...posts, ...LEGACY_BLOG_POSTS.filter((legacyPost) =>
-        !posts.some((post) => post.slug === legacyPost.slug)
-      )]
+      !posts.some((post) => post.slug === legacyPost.slug)
+    )]
     : [
-        ...posts.filter((post) => post.category === category),
-        ...LEGACY_BLOG_POSTS.filter((post) =>
-          post.category === category && !posts.some((publishedPost) => publishedPost.slug === post.slug)
-        ),
-      ];
+      ...posts.filter((post) => post.category === category),
+      ...LEGACY_BLOG_POSTS.filter((post) =>
+        post.category === category && !posts.some((publishedPost) => publishedPost.slug === post.slug)
+      ),
+    ];
 
   const totalPages = Math.ceil(visiblePosts.length / BLOG_POSTS_PER_PAGE);
   const pagePosts = visiblePosts.slice(
@@ -1102,87 +1092,37 @@ export function PublishedBlogIndex() {
       description="Explore digital marketing and full stack development articles from Code Of School."
       canonical={canonical}
     >
-      <main className="dashboard-container published-blog-index">
+      <main className="dashboard-container published-blog-index jm-blog">
         <h1 className="blog-header">Blogs &amp; Articles</h1>
-        <p className="published-blog-index__intro">
-          Practical guides and insights from the Code Of School team.
-        </p>
-
-        <div className="filter-tags-cloud" aria-label="Filter blog articles">
-          {[
-            ["all", "All Articles"],
-            ...categories.map((item) => [item.slug, item.name]),
-          ].map(([value, label]) => (
-            <button
-              className={`tag-pill${category === value ? " active" : ""}`}
-              key={value}
-              onClick={() => {
-                setCategory(value);
-                setCurrentPage(1);
-              }}
-              type="button"
-            >
-              {label}
-            </button>
-          ))}
-        </div>
+        <p className="published-blog-index__intro">Practical guides and insights from the Code Of School team.</p>
 
         {status === "loading" && <p className="published-blog-index__message">Loading new articles…</p>}
-        {status === "error" && (
-          <p className="published-blog-index__message" role="status">
-            New articles couldn’t be loaded. Existing articles are still available below.
-          </p>
-        )}
+        {status === "error" && <p className="published-blog-index__message" role="status">New articles couldn’t be loaded. Existing articles are still available below.</p>}
+
+        <FeaturedSlider posts={visiblePosts} labelFor={(c) => categoryLabel(c, categories)} />
+
+        <CategoryPanel
+          tabs={[["all", "All"], ...categories.map((c) => [c.slug, c.name])]}
+          value={category}
+          onChange={(v) => { setCategory(v); setCurrentPage(1); }}
+          posts={visiblePosts}
+          labelFor={(c) => categoryLabel(c, categories)}
+        />
+
         {visiblePosts.length > 0 && (
           <>
-            <p className="results-counter">
-              Showing {firstVisiblePost}–{lastVisiblePost} of {visiblePosts.length} articles
-            </p>
-            <div className="blog-grid">
-              {pagePosts.map((post) => (
-                <Link
-                  className="blog-card blog-card-link published-blog-card"
+            <h2 className="jm-sec">All posts</h2>
+            <div className="jm-grid">
+              {pagePosts.map((post, n) => (
+                <PostCard
                   key={post.id || `${post.category}-${post.slug}`}
-                  to={post.legacyPath || `/blogs/posts/${post.slug}`}
-                >
-                  {post.cover_image_url ? (
-                    <img src={post.cover_image_url} alt="" className="card-thumbnail" />
-                  ) : (
-                    <div className="published-blog-card__placeholder card-thumbnail" aria-hidden="true">
-                      COS
-                    </div>
-                  )}
-                  <div className="card-overlay">
-                    <span className="published-blog-card__category">
-                      {categoryLabel(post.category, categories)}
-                    </span>
-                    <h2 className="card-title">
-                      <HighlightedBlogTitle title={post.title} />
-                    </h2>
-                    {/* {post.excerpt && <p className="published-blog-card__excerpt">{post.excerpt}</p>} */}
-                  </div>
-                </Link>
+                  post={post}
+                  label={categoryLabel(post.category, categories)}
+                  big={n === 0 || n === 5}
+                />
               ))}
             </div>
-            {totalPages > 1 && (
-              <nav className="blog-pagination" aria-label="Blog pages">
-                <button
-                  type="button"
-                  onClick={() => setCurrentPage((page) => page - 1)}
-                  disabled={currentPage === 1}
-                >
-                  Previous
-                </button>
-                <span aria-live="polite">Page {currentPage} of {totalPages}</span>
-                <button
-                  type="button"
-                  onClick={() => setCurrentPage((page) => page + 1)}
-                  disabled={currentPage === totalPages}
-                >
-                  Next
-                </button>
-              </nav>
-            )}
+            {/* keep your existing <nav className="blog-pagination"> block here */}
           </>
         )}
       </main>
@@ -1308,7 +1248,7 @@ export function PublishedBlogPage() {
       styles={BLOG_ARTICLE_STYLES}
       header={null}
     >
-      <main className="container published-article published-article--legacy">
+      <main className="container published-article published-article--legacy jm-article">
         <SiteHeader />
 
         {/* ---------- Hero (same structure as the static blog) ---------- */}
@@ -1319,20 +1259,9 @@ export function PublishedBlogPage() {
             </div>
             <h1>{post.title}</h1>
             {post.excerpt && <h2 className="published-article__summary">{post.excerpt}</h2>}
-            <span className="author-name">Published by Code Of School</span>
-            <span
-              className="publish-date"
-              style={{ color: "#ccc", fontSize: "0.85rem", display: "block", marginTop: "4px" }}
-            >
-              {ARTICLE_AUTHOR.role}
-            </span>
-            <div className="author-section">
-              <img className="author-avatar" src={ARTICLE_AUTHOR.avatar} alt="Author Profile" />
-              <div className="author-details">
-                <span className="author-name">by {ARTICLE_AUTHOR.name}</span>
-                <span className="publish-date">{publishedDate}</span>
-              </div>
-            </div>
+            <time className="publish-date" dateTime={post.published_at}>
+              {publishedDate}
+            </time>
           </div>
           <div className="hero-right">
             {post.cover_image_url ? (
@@ -1346,41 +1275,43 @@ export function PublishedBlogPage() {
         {/* ---------- Table of contents + article body ---------- */}
         <section className={`bp-content-section${headings.length ? "" : " published-article__no-toc"}`}>
           {headings.length > 0 && (
-            <div className="bp-toc-wrapper">
-              <button
-                className="bp-toc-toggle"
-                id="bpTocToggle"
-                type="button"
-                aria-expanded={tocOpen}
-                onClick={() => setTocOpen((open) => !open)}
-              >
-                <span>
-                  <i className="fas fa-list-ul"></i>
-                  {" Table of Contents"}
-                </span>
-                <i className="fas fa-chevron-down bp-toc-chevron"></i>
-              </button>
-              <aside className={`bp-toc-sidebar${tocOpen ? " bp-toc-open" : ""}`} id="bpTocSidebar">
-                <div className="bp-toc-inner">
-                  <h4 className="bp-toc-heading">
+            <div className="jm-side">
+              <div className="bp-toc-wrapper">
+                <button
+                  className="bp-toc-toggle"
+                  id="bpTocToggle"
+                  type="button"
+                  aria-expanded={tocOpen}
+                  onClick={() => setTocOpen((open) => !open)}
+                >
+                  <span>
                     <i className="fas fa-list-ul"></i>
                     {" Table of Contents"}
-                  </h4>
-                  <ul className="bp-toc-list" id="bpTocList">
-                    {headings.map((heading) => (
-                      <li key={heading.id} style={heading.type === "subheading" ? { marginLeft: "12px" } : undefined}>
-                        <a
-                          href={`#${heading.id}`}
-                          className={activeId === heading.id ? "active" : undefined}
-                          onClick={() => setTocOpen(false)}
-                        >
-                          {heading.text}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </aside>
+                  </span>
+                  <i className="fas fa-chevron-down bp-toc-chevron"></i>
+                </button>
+                <aside className={`bp-toc-sidebar${tocOpen ? " bp-toc-open" : ""}`} id="bpTocSidebar">
+                  <div className="bp-toc-inner">
+                    <h4 className="bp-toc-heading">
+                      <i className="fas fa-list-ul"></i>
+                      {" Table of Contents"}
+                    </h4>
+                    <ul className="bp-toc-list" id="bpTocList">
+                      {headings.map((heading) => (
+                        <li key={heading.id} style={heading.type === "subheading" ? { marginLeft: "12px" } : undefined}>
+                          <a
+                            href={`#${heading.id}`}
+                            className={activeId === heading.id ? "active" : undefined}
+                            onClick={() => setTocOpen(false)}
+                          >
+                            {heading.text}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </aside>
+              </div>
             </div>
           )}
 
@@ -1388,27 +1319,28 @@ export function PublishedBlogPage() {
             {htmlContent
               ? htmlContent.nodes
               : contentBlocks.map((block, index) => {
-                  if (block.type === "heading") {
-                    return <h2 id={block.id} key={block.id}>{renderInline(block.text)}</h2>;
-                  }
-                  if (block.type === "subheading") {
-                    return <h3 id={block.id} key={block.id}>{renderInline(block.text)}</h3>;
-                  }
-                  if (block.type === "list" || block.type === "ordered-list") {
-                    const List = block.type === "ordered-list" ? "ol" : "ul";
-                    return (
-                      <List key={`list-${index}`}>
-                        {block.items.map((item, itemIndex) => (
-                          <li key={itemIndex}>{renderInline(item)}</li>
-                        ))}
-                      </List>
-                    );
-                  }
-                  if (block.type === "quote") {
-                    return <blockquote key={`quote-${index}`}>{renderInline(block.text)}</blockquote>;
-                  }
-                  return <p key={`paragraph-${index}`}>{renderInline(block.text)}</p>;
-                })}
+                if (block.type === "heading") {
+                  return <h2 id={block.id} key={block.id}>{renderInline(block.text)}</h2>;
+                }
+                if (block.type === "subheading") {
+                  return <h3 id={block.id} key={block.id}>{renderInline(block.text)}</h3>;
+                }
+                if (block.type === "list" || block.type === "ordered-list") {
+                  const List = block.type === "ordered-list" ? "ol" : "ul";
+                  return (
+                    <List key={`list-${index}`}>
+                      {block.items.map((item, itemIndex) => (
+                        <li key={itemIndex}>{renderInline(item)}</li>
+                      ))}
+                    </List>
+                  );
+                }
+                if (block.type === "quote") {
+                  return <blockquote key={`quote-${index}`}>{renderInline(block.text)}</blockquote>;
+                }
+                return <p key={`paragraph-${index}`}>{renderInline(block.text)}</p>;
+              })}
+            <RelatedArticles category={post.category} slug={post.slug} />
           </div>
         </section>
 

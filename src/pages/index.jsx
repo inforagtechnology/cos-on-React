@@ -265,62 +265,64 @@ export default function Page() {
         </a>
         {" "}
         {" "}
-        <div className="fs-header">
-          <div className="fs-eyebrow">
-            <span className="fs-eyebrow-dot"></span>
-            {" Why Choose Code of School "}
+        <section className="fs-stats-section">
+          <div className="fs-header">
+            <div className="fs-eyebrow">
+              {/* <span className="fs-eyebrow-dot"></span> */}
+              {/* {" Why Choose Code of School "} */}
+            </div>
+            {" "}
+            <h2>
+              We don't just teach skills —
+              <br />
+              <em>
+                we build careers.
+              </em>
+            </h2>
+            {" "}
+            <p>
+              {" Expert mentorship, hands-on projects, and industry-relevant training designed to prepare you for real-world success and long-term career growth in IT and digital marketing. "}
+            </p>
+            {" "}
           </div>
           {" "}
-          <h2>
-            We don't just teach skills —
-            <br />
-            <em>
-              we build careers.
-            </em>
-          </h2>
-          {" "}
-          <p>
-            {" Expert mentorship, hands-on projects, and industry-relevant training designed to prepare you for real-world success and long-term career growth in IT and digital marketing. "}
-          </p>
-          {" "}
-        </div>
+          <div className="stats-container">
+            <div className="stat-box">
+              <h2><CountUpStat target={100} suffix="+ Hrs" /></h2>
+              <p>Hands on Learning</p>
+            </div>
+            {" "}
+            <div className="stat-box">
+              <h2>Live Projects</h2>
+              <p>Hands-on practical learning</p>
+            </div>
+            {" "}
+            <div className="stat-box">
+              <h2><CountUpStat target={50} suffix="+ Hrs" /></h2>
+              <p>Practical Assignments</p>
+            </div>
+            {" "}
+            <div className="stat-box">
+              <h2>Lifetime</h2>
+              <p>Community Support</p>
+            </div>
+            {" "}
+            <div className="stat-box">
+              <h2><CountUpStat target={8} suffix="+" /></h2>
+              <p>Experienced Faculties</p>
+            </div>
+            {" "}
+            <div className="stat-box">
+              <h2><CountUpStat target={300} suffix="+" /></h2>
+              <p>Learners Trained Each Year</p>
+            </div>
+          </div>
+        </section>
         {" "}
-        <div className="stats-container">
-          <div className="stat-box">
-            <h2><CountUpStat target={100} suffix="+ Hrs" /></h2>
-            <p>Hands on Learning</p>
-          </div>
-          {" "}
-          <div className="stat-box">
-            <h2>Live Projects</h2>
-            <p>Hands-on practical learning</p>
-          </div>
-          {" "}
-          <div className="stat-box">
-            <h2><CountUpStat target={50} suffix="+ Hrs" /></h2>
-            <p>Practical Assignments</p>
-          </div>
-          {" "}
-          <div className="stat-box">
-            <h2>Lifetime</h2>
-            <p>Community Support</p>
-          </div>
-          {" "}
-          <div className="stat-box">
-            <h2><CountUpStat target={8} suffix="+" /></h2>
-            <p>Experienced Faculties</p>
-          </div>
-          {" "}
-          <div className="stat-box">
-            <h2><CountUpStat target={300} suffix="+" /></h2>
-            <p>Learners Trained Each Year</p>
-          </div>
-        </div>
         {" "}
         {" "}
         {" "}
-        {" "}
-        <section className="gallery">
+        <section className="gallery features-benefits-section">
           <div className="left">
             <div className="left-paras">
               <p className="gallery-left-paraone">
@@ -493,7 +495,7 @@ export default function Page() {
         {" "}
         {" "}
         {" "}
-        <section className="learning-format-section">
+        <section className="learning-format-section home-career-path">
           <div className="container">
             <div className="text-center mb-5">
               <h2 className="section-title">
