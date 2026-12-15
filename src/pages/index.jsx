@@ -1622,61 +1622,62 @@ export default function Page() {
         </section>
         {" "}
         {" "}
-        <section className="faq-section">
+        <section className="faq-section home-faq-section" aria-labelledby="home-faq-heading">
           <div className="faq-container">
-            <h2>
-              Your Commonly Asked Questions
-            </h2>
-            {" "}
-            <details>
-              <summary>
-                Are these courses suitable for beginners?
-              </summary>
-              {" "}
+            <div className="home-faq-intro">
+              <span className="home-faq-label">Good questions. Clear answers.</span>
+              <h2 id="home-faq-heading">
+                Your Commonly Asked <span>Questions</span>
+              </h2>
               <p>
-                {" Yes, both the Digital Marketing Course and Full Stack Development Course are designed for beginners as well as working professionals looking to upskill. "}
+                Thinking about your next step? Find helpful details about our courses, hands-on learning, and career support.
               </p>
-            </details>
-            {" "}
-            <details>
-              <summary>
-                Do you provide placement assistance after course completion?
-              </summary>
-              {" "}
-              <p>
-                {" Yes, students receive career guidance, interview preparation, resume support, and placement assistance to help them secure relevant job opportunities. "}
-              </p>
-            </details>
-            {" "}
-            <details>
-              <summary>
-                Can I work on live projects during the course?
-              </summary>
-              {" "}
-              <p>
-                {" Yes, both courses include practical assignments and live projects to provide hands-on industry experience. "}
-              </p>
-            </details>
-            {" "}
-            <details>
-              <summary>
-                What career opportunities are available after completing these courses?
-              </summary>
-              {" "}
-              <p>
-                {" Students can pursue roles such as Digital Marketing Executive, SEO Specialist, Social Media Manager, Full Stack Developer, Frontend Developer, Backend Developer, and more. "}
-              </p>
-            </details>
-            {" "}
-            <details>
-              <summary>
-                What is the duration of the Digital Marketing and Full Stack Development courses?
-              </summary>
-              {" "}
-              <p>
-                {" The duration of our Digital Marketing and Full Stack Development courses varies based on the learning path and training format. Most students complete the program within 3 to 6 months through a structured curriculum that includes practical training, live projects, mentorship, and career support. "}
-              </p>
-            </details>
+              <Link className="home-faq-contact" to="/contact-us.html">
+                Still have questions? <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+            <div className="home-faq-list">
+              <details>
+                <summary>
+                  Are these courses suitable for beginners?
+                </summary>
+                <p>
+                  {" Yes, both the Digital Marketing Course and Full Stack Development Course are designed for beginners as well as working professionals looking to upskill. "}
+                </p>
+              </details>
+              <details>
+                <summary>
+                  Do you provide placement assistance after course completion?
+                </summary>
+                <p>
+                  {" Yes, students receive career guidance, interview preparation, resume support, and placement assistance to help them secure relevant job opportunities. "}
+                </p>
+              </details>
+              <details>
+                <summary>
+                  Can I work on live projects during the course?
+                </summary>
+                <p>
+                  {" Yes, both courses include practical assignments and live projects to provide hands-on industry experience. "}
+                </p>
+              </details>
+              <details>
+                <summary>
+                  What career opportunities are available after completing these courses?
+                </summary>
+                <p>
+                  {" Students can pursue roles such as Digital Marketing Executive, SEO Specialist, Social Media Manager, Full Stack Developer, Frontend Developer, Backend Developer, and more. "}
+                </p>
+              </details>
+              <details>
+                <summary>
+                  What is the duration of the Digital Marketing and Full Stack Development courses?
+                </summary>
+                <p>
+                  {" The duration of our Digital Marketing and Full Stack Development courses varies based on the learning path and training format. Most students complete the program within 3 to 6 months through a structured curriculum that includes practical training, live projects, mentorship, and career support. "}
+                </p>
+              </details>
+            </div>
           </div>
         </section>
         {" "}
