@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect } from "react";
 import { Navigate, Routes, Route, useLocation } from "react-router-dom";
 import routes from "./routes.generated.js";
-import ComponentsPreview from "./pages/components-preview.jsx";
+import ComponentsPreview from "./pages/server.jsx";
 
 const AdminPanel = lazy(() => import("./runtime/AdminPanel.jsx"));
 const PublishedBlogIndex = lazy(() =>

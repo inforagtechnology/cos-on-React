@@ -1,163 +1,277 @@
 import { Link } from "react-router-dom";
+import { footerCourses, cities } from "@/courses.js";
 
-const quickLinks = [
-  ["Home", "/"],
-  ["About Us", "/about-us"],
-  ["Courses", "/course"],
-  ["Our Placements", "/placement"],
-  ["Blog", "/blogs"],
-  ["Contact Us", "/contact-us"],
-  ["Privacy Policy", "/privacy-policy"],
+const MAIN_PHONE = "9977723584";
+
+const OFFICES = [
+  {
+    label: "Head Office (Indore):",
+    address:
+      "Office No. 421 Fourth Floor, Shagun Tower, Rasoma Square, Vijay Nagar, Ratna Lok Colony, Indore, MP 452010",
+    map: "https://www.google.com/maps/place/Code+Of+School/@22.7247256,75.8354956,13z/data=!4m10!1m2!2m1!1scode+of+school+indore!3m6!1s0x3962fd45228527cb:0x7622cac56fecc69d!8m2!3d22.7495525!4d75.8956164!15sChVjb2RlIG9mIHNjaG9vbCBpbmRvcmWSARtzb2Z0d2FyZV90cmFpbmluZ19pbnN0aXR1dGXgAQA!16s%2Fg%2F11xp6pw1j6?entry=ttu&g_ep=EgoyMDI2MDQxMy4wIKXMDSoASAFQAw%3D%3D",
+    phones: ["9977723584", "9165234695"],
+  },
+  {
+    label: "Second Branch (Seoni Malwa):",
+    address: "Main Road, above SBI Main Branch, near Geeta Talkies, Seoni Malwa. MP 461223",
+    map: "https://www.google.com/maps/place/SBI+Branch+Seoni+Malwa/@22.456887,77.4745115,17z/data=!3m1!4b1!4m6!3m5!1s0x397d951da2d23db9:0xb53e632f76801d6f!8m2!3d22.456887!4d77.4745115!16s%2Fg%2F11pv83p_36?entry=ttu&g_ep=EgoyMDI2MDMxNS4wIKXMDSoASAFQAw%3D%3D",
+    phones: ["6263945418", "9977723584"],
+  },
+  {
+    label: "Third Branch (Indore):",
+    address: "Office No.104, Day Tower, Above Canara bank, Behind Shekhar central, Palasia Square Indore",
+    map: "https://www.google.com/maps/place/CANARA+BANK+-+INDORE+PALASIA+POINT/@22.7229014,75.8875932,20.5z/data=!4m7!3m6!1s0x3962fd4ea8f55ef5:0xc0faeb545450efb5!4b1!8m2!3d22.7230581!4d75.8878384!16s%2Fg%2F1q62fh6ws?entry=ttu&g_ep=EgoyMDI2MDYwMy4xIKXMDSoASAFQAw%3D%3D",
+    phones: ["9977085405", "9977723584"],
+  },
 ];
 
-const certifications = [
-  ["CMMI", "/img/course_img/cmmi-removebg-preview-3.png"],
-  ["ISO", "/img/course_img/iso-final-removebg-preview-1.png"],
-  ["ISO", "/img/course_img/iso-removebg-preview-1.png"],
-  ["MSME", "/img/course_img/msme-removebg-preview.png"],
+const SOCIALS = [
+  {
+    title: "Instagram",
+    href: "https://www.instagram.com/codeofschool/",
+    path: "M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334",
+  },
+  {
+    title: "LinkedIn",
+    href: "https://www.linkedin.com/company/code-of-school",
+    path: "M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z",
+  },
+  {
+    title: "Facebook",
+    href: "https://www.facebook.com/codeofschool",
+    path: "M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951",
+  },
+  {
+    title: "X / Twitter",
+    href: "https://x.com/codeofschool",
+    path: "M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z",
+  },
 ];
 
-function ContactIcon({ children }) {
+const CERT_LOGOS = [
+  { src: "/img/course_img/cmmi-removebg-preview-3.png", alt: "CMMI" },
+  { src: "/img/course_img/iso-final-removebg-preview-1.png", alt: "ISO" },
+  { src: "/img/course_img/iso-removebg-preview-1.png", alt: "ISO" },
+  { src: "/img/course_img/msme-removebg-preview.png", alt: "MSME" },
+];
+
+const QUICK_LINKS = [
+  { label: "Home", to: "/" },
+  { label: "About Us", to: "/about-us.html" },
+  { label: "Courses", to: "/course.html" },
+  { label: "Our Placement", to: "/placement.html" },
+  { label: "Contact Us", to: "/contact-us.html" },
+];
+
+const LEGAL_LINKS = [
+  { label: "FAQ", to: "/Frequently-asked-questions.html" },
+  { label: "Privacy Policy", to: "/privacy-policy.html" },
+  { label: "Terms & Conditions", to: "/termsandcondition.html" },
+];
+
+/* ---------- small building blocks ---------- */
+
+const PinIcon = () => (
+  <svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+    <path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10m0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6" />
+  </svg>
+);
+const PhoneIcon = () => (
+  <svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+    <path fillRule="evenodd" d="M1.885.511a1.745 1.745 0 0 1 2.61.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.68.68 0 0 0 .178.643l2.457 2.457a.68.68 0 0 0 .644.178l2.189-.547a1.75 1.75 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.6 18.6 0 0 1-7.01-4.42 18.6 18.6 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877z" />
+  </svg>
+);
+const MailIcon = () => (
+  <svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+    <path d="M15.854.146a.5.5 0 0 1 .11.54l-5.819 14.547a.75.75 0 0 1-1.329.124l-3.178-4.995L.643 7.184a.75.75 0 0 1 .124-1.33L15.314.037a.5.5 0 0 1 .54.11ZM6.636 10.07l2.761 4.338L14.13 2.576zm6.787-8.201L1.591 6.602l4.339 2.76z" />
+  </svg>
+);
+const ClockIcon = () => (
+  <svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+    <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71z" />
+  </svg>
+);
+
+function IconBox({ children }) {
   return (
-    <span className="tw-flex tw-h-9 tw-w-9 tw-shrink-0 tw-items-center tw-justify-center tw-rounded-xl tw-border tw-border-white/10 tw-bg-white/5 tw-text-orange-400">
-      <svg aria-hidden="true" className="tw-h-4 tw-w-4" fill="none" stroke="currentColor" strokeWidth="1.7" viewBox="0 0 24 24">
-        {children}
-      </svg>
+    <span className="tw-flex tw-h-[30px] tw-w-[30px] tw-shrink-0 tw-items-center tw-justify-center tw-rounded-lg tw-border tw-border-white/[0.07] tw-bg-[#0e0e14] tw-text-[#ff933a] tw-transition-colors group-hover:tw-border-[#ff6b1a]/35 group-hover:tw-bg-[#ff6b1a]/20">
+      {children}
     </span>
   );
 }
 
-function SocialLink({ label, href, children }) {
+function ContactRow({ icon, children }) {
   return (
-    <a
-      aria-label={label}
-      className="tw-flex tw-h-10 tw-w-10 tw-items-center tw-justify-center tw-rounded-xl tw-border tw-border-white/10 tw-bg-white/5 tw-text-white tw-no-underline tw-transition hover:tw--translate-y-0.5 hover:tw-border-orange-400/50 hover:tw-bg-orange-400/10 hover:tw-text-white"
-      href={href}
-      rel="noreferrer"
-      target="_blank"
-    >
-      <svg aria-hidden="true" className="tw-h-[18px] tw-w-[18px]" fill="currentColor" viewBox="0 0 16 16">
-        {children}
-      </svg>
-    </a>
+    <div className="tw-group tw-flex tw-items-start tw-gap-3 tw-border-b tw-border-white/[0.04] tw-py-2.5 last:tw-border-b-0">
+      <IconBox>{icon}</IconBox>
+      <div className="tw-min-w-0">{children}</div>
+    </div>
   );
 }
 
-export default function Footer({ className = "" }) {
+function ColumnHeading({ children }) {
   return (
-    <footer className={`tw-relative tw-overflow-hidden tw-border-t-2 tw-border-orange-500/60 tw-bg-[#070711] tw-text-white ${className}`}>
-      <div aria-hidden="true" className="tw-pointer-events-none tw-absolute -tw-left-32 -tw-top-32 tw-h-80 tw-w-80 tw-rounded-full tw-bg-violet-600/10 tw-blur-3xl" />
-      <div className="tw-relative tw-mx-auto tw-grid tw-max-w-7xl tw-grid-cols-1 tw-gap-10 tw-px-5 tw-py-14 sm:tw-px-8 md:tw-grid-cols-2 lg:tw-grid-cols-[1.4fr_0.8fr_1.2fr_1.2fr]">
-        <section>
-          <Link aria-label="Code Of School home" className="tw-inline-flex tw-no-underline" to="/">
-            <img
-              alt="Code Of School"
-              className="tw-h-16 tw-w-auto tw-object-contain"
-              src="/img/g2.png"
-            />
-          </Link>
-          <p className="tw-mt-5 tw-max-w-sm tw-text-base tw-leading-7 tw-text-white">
-            Code of School by Inforag Technology empowers future tech innovators
-            through practical training, real-world projects, and career-focused guidance.
-          </p>
-          <div className="tw-mt-5 tw-flex tw-flex-wrap tw-items-center tw-gap-2">
-            {certifications.map(([name, src], index) => (
-              <span className="tw-flex tw-h-12 tw-w-14 tw-items-center tw-justify-center tw-rounded-lg tw-bg-white tw-p-1.5" key={`${name}-${index}`}>
-                <img alt={name} className="tw-max-h-full tw-max-w-full tw-object-contain" src={src} />
-              </span>
+    <h3 className="tw-relative tw-mb-5 tw-border-b tw-border-white/[0.07] tw-pb-2.5 tw-text-[15px] tw-font-bold tw-uppercase tw-tracking-[2px] tw-text-white after:tw-absolute after:-tw-bottom-px after:tw-left-0 after:tw-h-0.5 after:tw-w-8 after:tw-rounded-sm after:tw-bg-[#ff933a]">
+      {children}
+    </h3>
+  );
+}
+
+function FooterLink({ to, children }) {
+  return (
+    <Link
+      to={to}
+      className="tw-group/link tw-inline-flex tw-max-w-full tw-items-center tw-gap-1.5 tw-overflow-hidden tw-text-ellipsis tw-whitespace-nowrap tw-py-1 tw-text-[15px] tw-text-white tw-no-underline tw-transition-all hover:tw-gap-2.5 hover:tw-text-[#f39b05]"
+    >
+      <span className="-tw-translate-x-1.5 tw-text-sm tw-font-bold tw-text-[#ff933a] tw-opacity-0 tw-transition-all group-hover/link:tw-translate-x-0 group-hover/link:tw-opacity-100">›</span>
+      {children}
+    </Link>
+  );
+}
+
+const textMuted = "tw-text-white/95";
+
+/* ---------- Footer ---------- */
+
+export default function Footer() {
+  return (
+    <>
+      <footer className="tw-relative tw-overflow-hidden tw-bg-[#050508] tw-font-sans">
+        {/* glowing top line */}
+        <div aria-hidden="true" className="tw-absolute tw-inset-x-0 tw-top-0 tw-h-0.5 tw-bg-gradient-to-r tw-from-transparent tw-via-[#ff933a] tw-to-transparent tw-[background-image:linear-gradient(90deg,transparent_0%,#6e49b8_25%,#ff933a_50%,#6e49b8_75%,transparent_100%)]" />
+        {/* ambient glows */}
+        <div aria-hidden="true" className="tw-pointer-events-none tw-absolute -tw-left-[120px] -tw-top-[120px] tw-h-[400px] tw-w-[400px] tw-rounded-full tw-bg-[radial-gradient(circle,rgba(110,73,184,0.15)_0%,transparent_70%)]" />
+        <div aria-hidden="true" className="tw-pointer-events-none tw-absolute -tw-right-20 tw-bottom-0 tw-h-[300px] tw-w-[300px] tw-rounded-full tw-bg-[radial-gradient(circle,rgba(255,107,26,0.18)_0%,transparent_70%)]" />
+
+        {/* Main grid */}
+        <div className="tw-relative tw-z-[1] tw-mx-auto tw-grid tw-max-w-[1320px] tw-grid-cols-1 tw-gap-8 tw-px-4 tw-pb-8 tw-pt-10 md:tw-grid-cols-2 md:tw-gap-y-10 md:tw-px-8 lg:tw-grid-cols-[1.4fr_1fr_1.5fr_1.3fr] lg:tw-gap-0 lg:tw-px-12 lg:tw-pb-12 lg:tw-pt-16">
+          {/* Brand */}
+          <div className="lg:tw-pr-4">
+            <Link to="/" className="tw-my-5 tw-flex tw-justify-center md:tw-justify-start">
+              <img src="/img/g2.png" alt="Code of School Logo" className="tw-h-[50px] tw-w-[180px] tw-object-contain tw-object-left tw-brightness-105 md:tw-h-[70px] md:tw-w-[220px]" />
+            </Link>
+            <p className={`tw-max-w-[290px] tw-text-sm tw-leading-[1.85] max-md:tw-max-w-none max-md:tw-p-2.5 ${textMuted}`}>
+              Code of School by Inforag Technology empowers future tech innovators through hands-on training in coding, data science, AI, and full-stack development. Our practical, industry-driven curriculum ensures students gain job-ready skills and real-world project experience.
+            </p>
+            <div className="tw-flex tw-items-center tw-gap-2.5 tw-py-2.5">
+              {CERT_LOGOS.map((logo, i) => (
+                <div key={i} className="tw-flex tw-h-[70px] tw-w-[70px] tw-items-center tw-justify-center tw-rounded-[15px] tw-bg-white tw-shadow-[0_4px_10px_rgba(0,0,0,0.2)] tw-transition-transform hover:-tw-translate-y-1.5">
+                  <img src={logo.src} alt={logo.alt} className="tw-h-auto tw-w-full" />
+                </div>
+              ))}
+            </div>
+            <p className="tw-text-[11px] tw-font-bold tw-tracking-[2px] tw-text-white/30">CERTIFICATION</p>
+          </div>
+
+          {/* Quick links */}
+          <div className="tw-relative lg:tw-px-4 lg:before:tw-absolute lg:before:tw-bottom-[10%] lg:before:tw-left-0 lg:before:tw-top-[10%] lg:before:tw-w-px lg:before:tw-bg-gradient-to-b lg:before:tw-from-transparent lg:before:tw-via-white/[0.07] lg:before:tw-to-transparent lg:before:tw-content-['']">
+            <ColumnHeading>Quick Links</ColumnHeading>
+            <ul className="tw-m-0 tw-flex tw-list-none tw-flex-col tw-gap-0.5 tw-p-0">
+              {QUICK_LINKS.map((l) => (
+                <li key={l.label}><FooterLink to={l.to}>{l.label}</FooterLink></li>
+              ))}
+              <li className="tw-mb-2 tw-mt-4 tw-text-[13px] tw-font-bold tw-uppercase tw-tracking-[1.5px] tw-text-white/30">Legal &amp; Info</li>
+              {LEGAL_LINKS.map((l) => (
+                <li key={l.label}><FooterLink to={l.to}>{l.label}</FooterLink></li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Offices */}
+          <div className="tw-relative lg:tw-px-4 lg:before:tw-absolute lg:before:tw-bottom-[10%] lg:before:tw-left-0 lg:before:tw-top-[10%] lg:before:tw-w-px lg:before:tw-bg-gradient-to-b lg:before:tw-from-transparent lg:before:tw-via-white/[0.07] lg:before:tw-to-transparent lg:before:tw-content-['']">
+            <ColumnHeading>Connect With Us</ColumnHeading>
+            {OFFICES.map((o) => (
+              <div key={o.label}>
+                <ContactRow icon={<PinIcon />}>
+                  <a href={o.map} target="_blank" rel="noopener noreferrer" className={`tw-text-[13.5px] tw-leading-[1.75] tw-no-underline tw-transition-colors hover:tw-text-[#f69415] ${textMuted}`}>
+                    <b className="tw-font-semibold tw-text-[#f69415]">{o.label}</b> {o.address}
+                  </a>
+                </ContactRow>
+                <ContactRow icon={<PhoneIcon />}>
+                  <ul className="tw-m-0 tw-my-1.5 tw-flex tw-list-none tw-gap-2.5 tw-p-0">
+                    {o.phones.map((p, i) => (
+                      <li key={p}>
+                        <a href={`tel:${p}`} className={`tw-text-sm tw-no-underline tw-transition-colors hover:tw-text-[#f39b05] ${textMuted}`}>
+                          +91 {p.slice(0, 5)}-{p.slice(5)}{i < o.phones.length - 1 ? " ," : ""}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </ContactRow>
+              </div>
             ))}
           </div>
-        </section>
 
-        <nav aria-label="Footer quick links">
-          <h2 className="tw-mb-5 tw-text-base tw-font-bold tw-uppercase tw-tracking-[0.16em] tw-text-white">
-            Quick Links
-          </h2>
-          <ul className="tw-space-y-3">
-            {quickLinks.map(([label, to]) => (
-              <li key={label}>
-                <Link className="tw-text-base tw-text-white tw-no-underline tw-transition hover:tw-text-white" to={to}>
-                  {label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <section>
-          <h2 className="tw-mb-5 tw-text-base tw-font-bold tw-uppercase tw-tracking-[0.16em] tw-text-white">
-            Connect With Us
-          </h2>
-          <div className="tw-flex tw-items-start tw-gap-3">
-            <ContactIcon>
-              <path d="M12 21s7-5.2 7-12a7 7 0 1 0-14 0c0 6.8 7 12 7 12Z" />
-              <circle cx="12" cy="9" r="2.5" />
-            </ContactIcon>
-            <a
-              className="tw-pt-1 tw-text-base tw-leading-6 tw-text-white tw-no-underline tw-transition hover:tw-text-white"
-              href="https://maps.google.com/?q=Code+Of+School+Indore"
-              rel="noreferrer"
-              target="_blank"
-            >
-              <strong className="tw-font-semibold tw-text-slate-200">Head Office (Indore)</strong>
-              <br />
-              Office No. 421, Shagun Tower, Vijay Nagar, Indore, MP
-            </a>
-          </div>
-          <div className="tw-mt-4 tw-flex tw-items-center tw-gap-3">
-            <ContactIcon>
-              <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.4 2.8a2 2 0 0 1-.6 1.7L7.6 9.5a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 1.7-.6l2.8.4a2 2 0 0 1 1.6 1.9Z" />
-            </ContactIcon>
-            <div className="tw-flex tw-flex-col tw-gap-1 tw-text-base">
-              <a className="tw-text-white tw-no-underline hover:tw-text-white" href="tel:+919977723584">+91 9977-723-584</a>
-              <a className="tw-text-white tw-no-underline hover:tw-text-white" href="tel:+919165234695">+91 9165-234-695</a>
+          {/* Get in touch */}
+          <div className="tw-relative lg:tw-pl-4 lg:before:tw-absolute lg:before:tw-bottom-[10%] lg:before:tw-left-0 lg:before:tw-top-[10%] lg:before:tw-w-px lg:before:tw-bg-gradient-to-b lg:before:tw-from-transparent lg:before:tw-via-white/[0.07] lg:before:tw-to-transparent lg:before:tw-content-['']">
+            <ColumnHeading>Get in Touch</ColumnHeading>
+            <img src="/img/new-map.jpeg" alt="Code of School location map" className="tw-mt-4 tw-w-full tw-rounded-lg" />
+            <ContactRow icon={<PhoneIcon />}>
+              <a href={`tel:${MAIN_PHONE}`} className={`tw-my-1.5 tw-block tw-text-sm tw-no-underline hover:tw-text-[#f39b05] ${textMuted}`}>+91 9977-723-584</a>
+            </ContactRow>
+            <ContactRow icon={<MailIcon />}>
+              <a href="mailto:thecodeofschool@gmail.com" className={`tw-my-1.5 tw-block tw-break-all tw-text-sm tw-no-underline hover:tw-text-[#f39b05] ${textMuted}`}>
+                thecodeofschool@gmail.com
+              </a>
+            </ContactRow>
+            <ContactRow icon={<ClockIcon />}>
+              <ul className={`tw-m-0 tw-my-1.5 tw-list-none tw-p-0 tw-text-[12.5px] tw-leading-[1.7] ${textMuted}`}>
+                <li><b>Office Time : </b>Mon–Sat&nbsp; 10:00 AM – 8:00 PM</li>
+                <li>Sunday&nbsp;&nbsp;Closed</li>
+              </ul>
+            </ContactRow>
+            <div className="tw-flex tw-flex-wrap tw-gap-2 tw-px-5 tw-pt-2">
+              {SOCIALS.map((s) => (
+                <a
+                  key={s.title}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={s.title}
+                  aria-label={s.title}
+                  className="tw-flex tw-h-[34px] tw-w-[34px] tw-items-center tw-justify-center tw-rounded-lg tw-border tw-border-white/[0.07] tw-bg-[#0e0e14] tw-text-white/95 tw-transition-all hover:-tw-translate-y-0.5 hover:tw-border-[#ff933a] hover:tw-text-[#ff933a] hover:tw-shadow-[0_6px_20px_rgba(255,107,26,0.18)] md:tw-h-[38px] md:tw-w-[38px] md:tw-rounded-[10px]"
+                >
+                  <svg width="17" height="17" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d={s.path} /></svg>
+                </a>
+              ))}
             </div>
           </div>
-        </section>
+        </div>
 
-        <section>
-          <h2 className="tw-mb-5 tw-text-base tw-font-bold tw-uppercase tw-tracking-[0.16em] tw-text-white">
-            Get in Touch
-          </h2>
-          <div className="tw-flex tw-items-center tw-gap-3">
-            <ContactIcon>
-              <rect height="15" rx="2" width="20" x="2" y="4.5" />
-              <path d="m3 6 9 7 9-7" />
-            </ContactIcon>
-            <a className="tw-break-all tw-text-base tw-text-white tw-no-underline hover:tw-text-white" href="mailto:thecodeofschool@gmail.com">
-              thecodeofschool@gmail.com
-            </a>
+        {/* Courses band */}
+        <div className="tw-relative tw-z-[1] tw-mx-auto tw-max-w-[1320px] tw-border-y tw-border-white/[0.07] tw-px-5 tw-py-6 md:tw-px-12">
+          <h4 className="tw-mb-2.5 tw-text-base tw-font-semibold tw-uppercase tw-tracking-[2px] tw-text-[#f69415]">Courses We Offer</h4>
+          <div className="tw-flex tw-flex-wrap">
+            {footerCourses.map((c, i) => (
+              <Link key={c.name} to={c.to} className="tw-my-1 tw-mr-1 tw-text-[13.5px] tw-leading-[1.7] tw-text-white tw-no-underline tw-transition-colors hover:tw-text-[#f69415]">
+                {c.name}{i < footerCourses.length - 1 ? " |" : ""}
+              </Link>
+            ))}
           </div>
-          <div className="tw-mt-4 tw-flex tw-items-start tw-gap-3">
-            <ContactIcon>
-              <circle cx="12" cy="12" r="9" />
-              <path d="M12 7v5l3 2" />
-            </ContactIcon>
-            <p className="tw-pt-1 tw-text-base tw-leading-6 tw-text-white">
-              Mon–Sat 10:00 AM – 8:00 PM
-              <br />
-              Sunday Closed
-            </p>
-          </div>
-          <div className="tw-mt-5 tw-flex tw-gap-3">
-            <SocialLink href="https://www.instagram.com/codeofschool/" label="Instagram">
-              <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.205-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334" />
-            </SocialLink>
-            <SocialLink href="https://www.linkedin.com/company/code-of-school" label="LinkedIn">
-              <path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z" />
-            </SocialLink>
-            <SocialLink href="https://www.facebook.com/codeofschool" label="Facebook">
-              <path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58-.001-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951" />
-            </SocialLink>
-          </div>
-        </section>
-      </div>
+        </div>
 
-      <div className="tw-relative tw-border-t tw-border-white/10 tw-bg-black/20 tw-px-5 tw-py-5 tw-text-center tw-text-base tw-text-white">
-        Copyright © 2025{" "}
-        Code of School
-        . All rights reserved.
+        {/* Cities */}
+        <div className="tw-relative tw-z-[1] tw-mx-auto tw-max-w-[1320px] tw-px-4 tw-py-6 md:tw-px-12">
+          <h4 className="tw-mb-2.5 tw-text-[15px] tw-font-bold tw-uppercase tw-tracking-[1.5px] tw-text-[#f69415]">
+            Join our courses online, designed for your city
+          </h4>
+          <p className="tw-flex tw-flex-wrap tw-gap-x-1.5 tw-text-[13.5px] tw-leading-[1.9] tw-text-white">
+            {cities.map((c, i) => (
+              <span key={c.name}>
+                <Link to={c.to} className="tw-text-white tw-no-underline hover:tw-text-[#f69415]">{c.name}</Link>
+                {i < cities.length - 1 ? " |" : ""}
+              </span>
+            ))}
+          </p>
+        </div>
+      </footer>
+
+      {/* Copyright */}
+      <div className="tw-bg-[#070713] tw-px-5 tw-py-4 tw-text-center">
+        <p className="tw-m-0 tw-text-[12.5px] tw-font-normal tw-text-[#928e8e]">
+          Copyright © {new Date().getFullYear()} Code of School All rights reserved
+        </p>
       </div>
-    </footer>
+    </>
   );
 }

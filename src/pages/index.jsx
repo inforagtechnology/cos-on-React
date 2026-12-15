@@ -1320,19 +1320,19 @@ export default function Page() {
           {" "}
           <div className="certificate-gallery-grid">
             <div className="certificate-gallery-card">
-              <img src="img/Certification/certification1.png" alt="Certificate 1" />
+              <img src="img/Certification/Certificate11.jpeg" alt="Certificate 1" />
             </div>
             {" "}
             <div className="certificate-gallery-card">
-              <img src="img/Certification/Certification2.png" alt="Certificate 2" />
+              <img src="img/Certification/Certificate12.jpeg" alt="Certificate 2" />
             </div>
             {" "}
             <div className="certificate-gallery-card">
-              <img src="img/Certification/Certification3.png" alt="Certificate 3" />
+              <img src="img/Certification/Certificate13.jpeg" alt="Certificate 3" />
             </div>
             {" "}
             <div className="certificate-gallery-card">
-              <img src="img/Certification/Certification4.png" alt="Certificate 4" />
+              <img src="img/Certification/Certificate14.png" alt="Certificate 4" />
             </div>
           </div>
         </section>

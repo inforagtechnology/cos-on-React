@@ -60,8 +60,46 @@ export default function PageFrame({
           <SiteFooter className="blog-page-shared-footer" />
         </div>
       ) : ready ? children : null}
+      {ready && <SitewideLoginLinks />}
       {ready && <BlogNavigationLinks />}
     </>
+  );
+}
+
+function SitewideLoginLinks() {
+  const [targets, setTargets] = useState([]);
+
+  useLayoutEffect(() => {
+    const parents = Array.from(
+      document.querySelectorAll(".nav-but, .mobile-nav-button")
+    ).filter((parent) => !parent.querySelector(".sitewide-login-button"));
+    const hosts = parents.map((parent, index) => {
+      const host = document.createElement("span");
+      host.className = "sitewide-login-host";
+      parent.appendChild(host);
+      if (parent.matches(".nav-but")) parent.classList.add("has-sitewide-login");
+      return { host, index, parent };
+    });
+
+    setTargets(hosts);
+    return () => {
+      hosts.forEach(({ host, parent }) => {
+        host.remove();
+        if (parent.matches(".nav-but") && !parent.querySelector(".sitewide-login-host")) {
+          parent.classList.remove("has-sitewide-login");
+        }
+      });
+    };
+  }, []);
+
+  return targets.map(({ host, index }) =>
+    createPortal(
+      <Link className="call-btn sitewide-login-button" to="/login">
+        Login
+      </Link>,
+      host,
+      `sitewide-login-${index}`
+    )
   );
 }
 
