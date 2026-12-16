@@ -248,7 +248,7 @@ export default function Page() {
         {" "}
         <section className="about-faculty">
           <h1 id="heading-about">
-            About Us
+            About <span>Code of School</span>
           </h1>
           {" "}
           <div className="aboutpage-partone">
@@ -271,7 +271,7 @@ export default function Page() {
               </h4>
               {" "}
               <p className="about-content">
-                At Code of School, we deliver industry-aligned tech education specifically designed for the rapidly changing demands of digital careers. Powered by Inforag Technology, our programs integrate practical skills, seasoned mentorship, and hands-on project-based learning. This approach empowers our students to excel in fields like software development, data science, and various other tech domains.
+                At Code of School, we deliver industry-aligned tech education specifically designed for the rapidly changing demands of digital careers. our programs integrate practical skills, seasoned mentorship, and hands-on project-based learning. This approach empowers our students to excel in fields like software development, data science, and various other tech domains.
               </p>
               {" "}
               <h2 id="aboutpage-head-three">
@@ -880,7 +880,7 @@ export default function Page() {
               {" "}
               <div className="footer-dis">
                 <p>
-                  Code of School by Inforag Technology empowers future tech innovators through hands-on training in coding, data science, AI, and full-stack development. Our practical, industry-driven curriculum ensures students gain job-ready skills and real-world project experience.
+                  Code of School empowers future tech innovators through hands-on training in coding, data science, AI, and full-stack development. Our practical, industry-driven curriculum ensures students gain job-ready skills and real-world project experience.
                 </p>
               </div>
               {" "}

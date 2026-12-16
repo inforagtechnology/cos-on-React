@@ -121,13 +121,13 @@ export function RelatedArticles({ category, slug }) {
   if (!items.length) return null;
   return (
     <nav className="jm-related" aria-label="Other articles">
-      <h4>Other articles</h4>
+      <h6>Other articles</h6>
       {items.map((post) => (
         <Link key={post.id} to={`/blogs/posts/${post.slug}`}>
           {post.cover_image_url ? <img src={post.cover_image_url} alt="" loading="lazy" /> : <i />}
           <span>
-            {post.title}
-            <small>{new Date(post.published_at).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}</small>
+             {post.title}
+            <small>{new Date(post.published_at).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}</small> 
           </span>
         </Link>
       ))}

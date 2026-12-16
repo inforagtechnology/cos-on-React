@@ -151,7 +151,7 @@ export default function Footer() {
               <img src="/img/g2.png" alt="Code of School Logo" className="tw-h-[50px] tw-w-[180px] tw-object-contain tw-object-left tw-brightness-105 md:tw-h-[70px] md:tw-w-[220px]" />
             </Link>
             <p className={`tw-max-w-[290px] tw-text-sm tw-leading-[1.85] max-md:tw-max-w-none max-md:tw-p-2.5 ${textMuted}`}>
-              Code of School by Inforag Technology empowers future tech innovators through hands-on training in coding, data science, AI, and full-stack development. Our practical, industry-driven curriculum ensures students gain job-ready skills and real-world project experience.
+              Code of School empowers future tech innovators through hands-on training in coding, data science, AI, and full-stack development. Our practical, industry-driven curriculum ensures students gain job-ready skills and real-world project experience.
             </p>
             <div className="tw-flex tw-items-center tw-gap-2.5 tw-py-2.5">
               {CERT_LOGOS.map((logo, i) => (

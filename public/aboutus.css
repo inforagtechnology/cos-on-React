@@ -649,30 +649,40 @@ nav {
 .about-faculty {
     display: flex;
     flex-direction: column;
-    padding-top: 20px;
+    padding-top: 16px;
     width: 100%;
     justify-content: center;
     align-items: center;
-    background: radial-gradient(circle, rgba(21, 53, 158, 1) 1%, rgba(0, 0, 0, 1) 55%);
+    background-color: #050510;
+    background-image:
+        linear-gradient(rgba(99, 102, 241, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(99, 102, 241, 0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
 }
 
 #heading-about {
-    padding-top: 10px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 50px;
+    padding-top: 0;
+    display: block;
+    font-size: 40px;
     color: white;
     font-family: sans-serif;
     text-align: center;
+    line-height: 1.15;
+    margin: 0;
     /* Ensure text is centered on smaller screens */
     
+}
+
+#heading-about span {
+    background: linear-gradient(110deg, #f97316 10%, #fbbf24 90%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
 .aboutpage-partone {
     display: flex;
     width: 80%;
-    padding: 100px 50px 50px 50px;
+    padding: 36px 50px 50px;
     justify-content: space-between;
 }
 
@@ -977,17 +987,18 @@ nav {
 
 @media (max-width: 1024px) {
     .about-faculty {
-        padding-top: 70px;
+        margin-top: -20px;
+        padding-top: 16px;
     }
 
     #heading-about {
-        padding-top: 70px;
-        font-size: 45px;
+        padding-top: 0;
+        font-size: 40px;
     }
 
     .aboutpage-partone {
         width: 90%;
-        padding: 70px 30px 30px 30px;
+        padding: 32px 30px 30px;
         flex-direction: column;
         /* Stack image and text vertically */
         align-items: center;
@@ -1119,19 +1130,20 @@ nav {
 /* Mobile devices (e.g., max-width: 767px) */
 @media (max-width: 767px) {
     .about-faculty {
-        padding-top: 20px;
+        margin-top: -30px;
+        padding-top: 16px;
     }
 
     #heading-about {
-        padding-top: 50px;
-        font-size: 35px;
+        padding-top: 0;
+        font-size: 32px;
         padding-left: 15px;
         padding-right: 15px;
     }
 
     .aboutpage-partone {
         width: 95%;
-        padding: 50px 15px 20px 15px;
+        padding: 28px 15px 20px;
     }
 
     .aboutpage-partone-one h2 {
@@ -1250,9 +1262,14 @@ nav {
 
 /* Extra small mobile devices (e.g., max-width: 479px) */
 @media (max-width: 479px) {
+    .about-faculty {
+        margin-top: -40px;
+        padding-top: 16px;
+    }
+
     #heading-about {
         font-size: 28px;
-        padding-top: 20px;
+        padding-top: 0;
     }
 
     .aboutpage-partone {
@@ -1454,5 +1471,114 @@ nav {
   margin-right: 4px;
 }
 
+.aboutpage-partthree {
+    width: calc(100% - 32px);
+    max-width: 1160px;
+    margin: 36px auto 64px;
+    padding: clamp(24px, 4vw, 48px);
+    background: linear-gradient(145deg, rgba(18, 19, 41, 0.96), rgba(7, 8, 19, 0.98));
+    border: 1px solid rgba(148, 163, 255, 0.2);
+    border-radius: 24px;
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.28);
+}
 
+.aboutpage-partthree h2 {
+    display: block;
+    position: relative;
+    margin: 0 0 28px;
+    padding: 0 0 16px;
+    color: #fff;
+    font-size: clamp(28px, 4vw, 38px);
+    line-height: 1.2;
+}
+
+.aboutpage-partthree h2::after {
+    content: "";
+    display: block;
+    width: 58px;
+    height: 3px;
+    margin: 14px auto 0;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #f97316, #fbbf24);
+}
+
+.aboutpage-partthree ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.aboutpage-partthree li {
+    position: relative;
+    min-width: 0;
+    margin: 0;
+    padding: 20px 20px 20px 58px;
+    color: rgba(255, 255, 255, 0.82);
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(148, 163, 255, 0.15);
+    border-radius: 16px;
+    font-size: 16px;
+    line-height: 1.6;
+    text-align: left;
+    transition: border-color 180ms ease, transform 180ms ease, background 180ms ease;
+}
+
+.aboutpage-partthree li::before {
+    content: "✓";
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    display: grid;
+    width: 26px;
+    height: 26px;
+    place-items: center;
+    color: #fbbf24;
+    background: rgba(249, 115, 22, 0.12);
+    border: 1px solid rgba(249, 115, 22, 0.28);
+    border-radius: 50%;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.aboutpage-partthree li b {
+    color: #fbbf24;
+    font-weight: 700;
+}
+
+.aboutpage-partthree li:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.055);
+    border-color: rgba(249, 115, 22, 0.4);
+}
+
+@media (max-width: 600px) {
+    .aboutpage-partthree {
+        width: calc(100% - 24px);
+        margin: 24px auto 40px;
+        padding: 24px 16px;
+        border-radius: 18px;
+    }
+
+    .aboutpage-partthree h2 {
+        margin-bottom: 20px;
+    }
+
+    .aboutpage-partthree ul {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .aboutpage-partthree li {
+        padding: 16px 16px 16px 52px;
+        font-size: 15px;
+    }
+
+    .aboutpage-partthree li::before {
+        top: 15px;
+        left: 15px;
+    }
+}
 

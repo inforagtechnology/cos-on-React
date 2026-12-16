@@ -227,7 +227,7 @@ body {
 }
 
 .left-button button {
-    background-color: blueviolet;
+    background-color: rgb(239, 93, 30);
     padding: 15px 14px;
     color: white;
     font-size: 17px;
@@ -242,7 +242,7 @@ body {
 .left-button button:hover {
     background: linear-gradient(180deg, rgba(211, 231, 232, 1) 0%, rgba(216, 216, 232, 1) 51%, rgba(227, 216, 216, 1) 100%);
     padding: 17px 16px;
-    color: blue;
+    color: black;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1090,7 +1090,7 @@ img { display: block; max-width: 100%; }
 /* ─── SECTION WRAPPER ───────────────────────────── */
 .fs {
   width: 100%;
-  padding: 100px 24px;
+  padding: 24px 24px;
   background: #050510;
   position: relative;
   overflow: hidden;

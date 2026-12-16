@@ -1,72 +1,14 @@
-import { Fragment, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
+import { cities, footerCourses } from "../courses.js";
 
 const navigation = [
   { to: "/", label: "Home" },
   { to: "/about-us", label: "About Us" },
-  { to: "/course.html", label: "Courses" },
+  { to: "/course", label: "Courses" },
   { to: "/placement", label: "Our Placements" },
   { to: "/blogs", label: "Blog" },
   { to: "/contact-us", label: "Contact Us" },
-];
-
-const offlineCourses = [
-  { to: "/digital_marketing.html", label: "Digital Marketing Course" },
-  { to: "/ui_ux_design.html", label: "UI UX Design Course" },
-  { to: "/data_science.html", label: "Data Science Course" },
-  { to: "/video_editing.html", label: "Video Editing Course" },
-  { to: "/python_full_stack.html", label: "Python Full Stack Course" },
-  { to: "/python.html", label: "Python Programming Course" },
-  { to: "/frontend_with_react.html", label: "Frontend Development With React & Angular Course" },
-  { to: "/wordpress_development.html", label: "WordPress Development Course" },
-  { to: "/django.html", label: "Python With Django Course" },
-  { to: "/mern_stack.html", label: "MERN Stack Course" },
-  { to: "/reactnative.html", label: "Mobile App Development Course" },
-  { to: "/business_development_executive.html", label: "Business Development & Sales Training Course" },
-  { to: "/dsa.html", label: "Data Structures & Algorithms Course" },
-  { to: "/machine_learning.html", label: "Machine Learning Course" },
-  { to: "/php.html", label: "PHP Core & Advanced Course" },
-];
-
-const courseCities = [
-  { to: "/citys/courses_in_delhi.html", label: "Delhi" },
-  { to: "/citys/courses_in_bhopal.html", label: "Bhopal" },
-  { to: "/citys/courses_in_pune.html", label: "Pune" },
-  { to: "/citys/courses_in_mumbai.html", label: "Mumbai" },
-  { to: "/citys/courses_in_lucknow.html", label: "Lucknow" },
-  { to: "/citys/courses_in_ahmedabad.html", label: "Ahmedabad" },
-  { to: "/citys/courses_in_dewas.html", label: "Dewas" },
-  { to: "/citys/courses_in_indore.html", label: "Indore" },
-  { to: "/citys/courses_in_ujjain.html", label: "Ujjain" },
-  { to: "/citys/courses_in_harda.html", label: "Harda" },
-  { to: "/citys/courses_in_mhow.html", label: "Mhow" },
-  { to: "/citys/courses_in_hoshangabad.html", label: "Hoshangabad" },
-  { to: "/citys/courses_in_seoni_malwa.html", label: "Seoni Malwa" },
-  { to: "/citys/courses_in_sehore.html", label: "Sehore" },
-  { to: "/citys/courses_in_sagar.html", label: "Sagar" },
-  { to: "/citys/courses_in_dhar.html", label: "Dhar" },
-  { to: "/citys/courses_in_jabalpur.html", label: "Jabalpur" },
-  { to: "/citys/courses_in_satna.html", label: "Satna" },
-  { to: "/citys/courses_in_gwalior.html", label: "Gwalior" },
-  { to: "/citys/courses_in_chennai.html", label: "Chennai" },
-  { to: "/citys/courses_in_udaipur.html", label: "Udaipur" },
-  { to: "/citys/courses_in_surat.html", label: "Surat" },
-  { to: "/citys/courses_in_jaipur.html", label: "Jaipur" },
-  { to: "/citys/courses_in_chandigarh.html", label: "Chandigarh" },
-  { to: "/citys/courses_in_nagpur.html", label: "Nagpur" },
-  { to: "/citys/courses_in_noida.html", label: "Noida" },
-  { to: "/citys/courses_in_kanpur.html", label: "Kanpur" },
-  { to: "/citys/courses_in_kota.html", label: "Kota" },
-  { to: "/citys/courses_in_varanasi.html", label: "Varanasi" },
-  { to: "/citys/courses_in_gurgaon.html", label: "Gurgaon" },
-  { to: "/citys/courses_in_patna.html", label: "Patna" },
-  { to: "/citys/courses_in_amritsar.html", label: "Amritsar" },
-  { to: "/citys/courses_in_thane.html", label: "Thane" },
-  { to: "/citys/courses_in_agra.html", label: "Agra" },
-  { to: "/citys/courses_in_srinagar.html", label: "Srinagar" },
-  { to: "/citys/courses_in_navi_mumbai.html", label: "Navi Mumbai" },
-  { to: "/citys/courses_in_vadodara.html", label: "Vadodara" },
-  { to: "/citys/courses_in_nashik.html", label: "Nashik" },
 ];
 
 export function SiteHeader() {
@@ -91,9 +33,13 @@ export function SiteHeader() {
             </ul>
           </div>
           <div className="nav-but has-sitewide-login">
-          
-            <a href="tel:+919977723584" className="call-btn">Enroll Now</a>
-              <Link to="/login" className="call-btn sitewide-login-button">Login</Link>
+            <a href="tel:+919977723584" className="call-btn">
+              <i className="fa-solid fa-phone" aria-hidden="true" />
+              Enroll Now
+            </a>
+            <Link to="/login" className="call-btn sitewide-login-button">
+              Login
+            </Link>
           </div>
           <button
             aria-label="Open navigation"
@@ -122,13 +68,17 @@ export function SiteHeader() {
           ))}
         </ul>
         <div className="mobile-nav-button">
-          <Link className="call-btn sitewide-login-button" onClick={() => setMobileOpen(false)} to="/login">
+          <Link
+            className="call-btn sitewide-login-button"
+            onClick={() => setMobileOpen(false)}
+            to="/login"
+          >
             Login
           </Link>
-          <a className="call-btn" href="tel:+919977723584" onClick={() => setMobileOpen(false)}>
+          <Link className="call-btn" onClick={() => setMobileOpen(false)} to="/contact-us">
+            <i className="fa-solid fa-phone" aria-hidden="true" />
             Enroll Now
-          </a>
-          
+          </Link>
         </div>
       </div>
     </>
@@ -147,8 +97,8 @@ export function SiteFooter({ className = "" }) {
           </div>
           <div className="footer-dis">
             <p>
-              Code of School by Inforag Technology empowers future tech innovators
-              through practical training, real-world projects, and career-focused guidance.
+            Code of School empowers future tech innovators through hands-on training in coding, data science, AI, and full-stack development. Our practical, industry-driven curriculum ensures students gain job-ready skills and real-world project experience.
+             
             </p>
           </div>
           <div className="footer-log">
@@ -249,16 +199,14 @@ export function SiteFooter({ className = "" }) {
       </div>
 
       <div className="footer-offer">
-        <div className="footer-courses">
-          <div className="footer-left">
-            <h4>Courses We Offer Offline</h4>
-            <div className="footer-coures">
-              {offlineCourses.map(({ to, label }, index) => (
-                <Link key={to} to={to} style={{ textDecoration: "none" }}>
-                  <p>{label}{index < offlineCourses.length - 1 ? " |" : ""}</p>
-                </Link>
-              ))}
-            </div>
+        <div className="footer-coures">
+          <h4>Courses We Offer Offline</h4>
+          <div className="footer-coures-left">
+            {footerCourses.map((course, index) => (
+              <Link key={course.name} to={course.to}>
+                {course.name}{index < footerCourses.length - 1 ? " |" : ""}
+              </Link>
+            ))}
           </div>
         </div>
       </div>
@@ -266,11 +214,11 @@ export function SiteFooter({ className = "" }) {
       <div className="coures-location">
         <h4>JOIN OUR COURSES ONLINE, DESIGNED FOR YOUR CITY</h4>
         <p>
-          {courseCities.map(({ to, label }, index) => (
-            <Fragment key={to}>
-              <Link to={to}>{label}</Link>
-              {index < courseCities.length - 1 ? " | " : ""}
-            </Fragment>
+          {cities.map((city, index) => (
+            <span key={city.name}>
+              <Link to={city.to}>{city.name}</Link>
+              {index < cities.length - 1 ? " | " : ""}
+            </span>
           ))}
         </p>
       </div>

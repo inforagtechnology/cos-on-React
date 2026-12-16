@@ -1124,7 +1124,7 @@ export default function Page() {
             {" "}
             <div className="footer-dis">
               <p>
-                Code of School by Inforag Technology empowers future tech innovators through hands-on training in coding, data science, AI, and full-stack development. Our practical, industry-driven curriculum ensures students gain job-ready skills and real-world project experience.
+                Code of School empowers future tech innovators through hands-on training in coding, data science, AI, and full-stack development. Our practical, industry-driven curriculum ensures students gain job-ready skills and real-world project experience.
               </p>
             </div>
             {" "}

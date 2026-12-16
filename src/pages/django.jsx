@@ -284,42 +284,44 @@ export default function Page() {
                 </div>
                 {" "}
                 <div className="hero-stats-row"></div>
-                {" "}
-                <div className="hero-stat">
-                  <strong>
-                    70h
-                  </strong>
-                  <span>
-                    Video Content
-                  </span>
+                 <div className="hero-stats-row">
+                  <div className="hero-stat">
+                    <strong>
+                      68h
+                    </strong>
+                    <span>
+                      Video Content
+                    </span>
+                  </div>
+                  {" "}
+                  <div className="hero-stat">
+                    <strong>
+                      12
+                    </strong>
+                    <span>
+                      Real Projects
+                    </span>
+                  </div>
+                  {" "}
+                  <div className="hero-stat">
+                    <strong>
+                      180+
+                    </strong>
+                    <span>
+                      Lectures
+                    </span>
+                  </div>
+                  {" "}
+                  <div className="hero-stat">
+                    <strong>
+                      Lifetime
+                    </strong>
+                    <span>
+                      Access
+                    </span>
+                  </div>
                 </div>
-                {" "}
-                <div className="hero-stat">
-                  <strong>
-                    12
-                  </strong>
-                  <span>
-                    Real Projects
-                  </span>
-                </div>
-                {" "}
-                <div className="hero-stat">
-                  <strong>
-                    160+
-                  </strong>
-                  <span>
-                    Lectures
-                  </span>
-                </div>
-                {" "}
-                <div className="hero-stat">
-                  <strong>
-                    Lifetime
-                  </strong>
-                  <span>
-                    Access
-                  </span>
-                </div>
+                
               </div>
               {" "}
               <div>
@@ -1136,7 +1138,7 @@ export default function Page() {
             {" "}
             <div className="footer-dis">
               <p>
-                Code of School by Inforag Technology empowers future tech innovators through hands-on training in coding, data science, AI, and full-stack development. Our practical, industry-driven curriculum ensures students gain job-ready skills and real-world project experience.
+                Code of School empowers future tech innovators through hands-on training in coding, data science, AI, and full-stack development. Our practical, industry-driven curriculum ensures students gain job-ready skills and real-world project experience.
               </p>
             </div>
             {" "}
