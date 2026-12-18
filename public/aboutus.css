@@ -1154,7 +1154,7 @@ nav {
     .aboutpage-partone-one img {
         width: 90%;
         /* Adjust image size for smaller mobiles */
-        max-width: 300px;
+        max-width: 359px;
     }
 
     #aboutpage-head-two {
@@ -1263,7 +1263,7 @@ nav {
 /* Extra small mobile devices (e.g., max-width: 479px) */
 @media (max-width: 479px) {
     .about-faculty {
-        margin-top: -40px;
+        margin-top: -20px;
         padding-top: 16px;
     }
 

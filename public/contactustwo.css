@@ -208,7 +208,7 @@ body {
 
      .form-left-part{
         width: 100%; /* Take full width when stacked */
-        padding: 0px 0px; Adjust padding for stacked layout
+        padding: 0px 0px; 
     }
     .form-right-part {
         width: 80%; /* Take full width when stacked */
@@ -722,4 +722,5 @@ a{
     text-decoration: none;
     color: inherit;
 }
+
 

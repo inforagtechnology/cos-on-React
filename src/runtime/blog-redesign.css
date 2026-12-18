@@ -109,3 +109,54 @@
   .jm-article.jm-article .bp-article-body { font-size: 18px; }
 }
 @media (prefers-reduced-motion: reduce) { .jm-card { transition: none; } }
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ===== Other articles ===== */
+.jm-article .jmx-more {
+  --c-ink: #f8fafc; --c-line: rgba(148, 163, 255, 0.2); --c-hi: #fbbf24;
+  box-sizing: border-box; width: 100%; max-width: 1100px; margin: 64px auto 0; padding: 0 20px 70px;
+  font-family: Jost, system-ui, sans-serif; color: var(--c-ink);
+}
+.jm-article .jmx-title { font: 700 28px/1.2 Jost, sans-serif; margin: 0 0 18px; padding: 0; border: 0; color: var(--c-ink); }
+
+/* outer panel like your screenshot */
+.jm-article .jmx-panel {
+  display: grid; gap: 18px; padding: 22px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); /* 3 or 2 cards fill the row */
+  background: linear-gradient(145deg, rgba(18, 19, 41, 0.96), rgba(8, 9, 22, 0.98));
+  border: 1px solid var(--c-line); border-radius: 20px;
+}
+
+.jm-article .jmx-card {
+  container-type: inline-size; /* lets the title size follow the card width */
+  display: flex; flex-direction: column; min-width: 0; overflow: hidden;
+  background: linear-gradient(145deg, #121329, #0a0b1a);
+  border: 1px solid var(--c-line); border-radius: 18px;
+  text-decoration: none; color: var(--c-ink);
+  transition: transform .2s, border-color .2s, box-shadow .2s;
+}
+.jm-article .jmx-card:hover { transform: translateY(-3px); border-color: rgba(252, 211, 77, 0.48); box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28); }
+
+/* same image shape on every card */
+.jm-article .jmx-card__img { aspect-ratio: 16 / 9; background: #191a32; overflow: hidden; }
+.jm-article .jmx-card__img img,
+.jm-article .jmx-card__img .jm-cover-fallback { display: block; width: 100%; height: 100%; max-width: none; margin: 0; border-radius: 0; object-fit: cover; }
+
+.jm-article .jmx-card__body { display: flex; flex-direction: column; gap: 12px; flex: 1; padding: 14px 16px 16px; }
+.jm-article .jmx-card__title { margin: 0; padding: 0; border: 0; font-family: Jost, sans-serif; font-weight: 600; line-height: 1.35; color: var(--c-ink);
+  font-size: clamp(15px, 4.6cqw, 21px); } /* grows with card width */
+.jm-article .jmx-chip { align-self: flex-end; margin-top: auto; border: 1px solid rgba(252, 211, 77, 0.3); border-radius: 20px; padding: 2px 12px; font-size: 12px; color: var(--c-hi); background: rgba(252, 211, 77, 0.07); }
+
+@media (max-width: 600px) { .jm-article .jmx-panel { grid-template-columns: 1fr; padding: 14px; } }
+@media (prefers-reduced-motion: reduce) { .jm-article .jmx-card { transition: none; } }

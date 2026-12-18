@@ -46,6 +46,38 @@ const SOCIALS = [
     href: "https://x.com/codeofschool",
     path: "M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z",
   },
+    {
+    title: "Pinterest",
+    href: "https://x.com/codeofschool",
+    path: "M8 0a8 8 0 0 0-2.915 15.452c-.07-.633-.134-1.606.027-2.297.146-.625.938-3.977.938-3.977s-.239-.479-.239-1.187c0-1.113.645-1.943 1.448-1.943.682 0 1.012.512 1.012 1.127 0 .686-.437 1.712-.663 2.663-.188.796.4 1.446 1.185 1.446 1.422 0 2.515-1.5 2.515-3.664 0-1.915-1.377-3.254-3.342-3.254-2.276 0-3.612 1.707-3.612 3.471 0 .688.265 1.425.595 1.826a.24.24 0 0 1 .056.23c-.061.252-.196.796-.222.907-.035.146-.116.177-.268.107-1-.465-1.624-1.926-1.624-3.1 0-2.523 1.834-4.84 5.286-4.84 2.775 0 4.932 1.977 4.932 4.62 0 2.757-1.739 4.976-4.151 4.976-.811 0-1.573-.421-1.834-.919l-.498 1.902c-.181.695-.669 1.566-.995 2.097A8 8 0 1 0 8 0",
+  },
+    {
+    title: "Quora",
+    href: "https://x.com/codeofschool",
+    path: "M8.73 12.476c-.554-1.091-1.204-2.193-2.473-2.193-.242 0-.484.04-.707.142l-.43-.863c.525-.45 1.373-.808 2.464-.808 1.697 0 2.568.818 3.26 1.86.41-.89.605-2.093.605-3.584 0-3.724-1.165-5.636-3.885-5.636-2.68 0-3.839 1.912-3.839 5.636 0 3.704 1.159 5.596 3.84 5.596.425 0 .811-.046 1.166-.15Zm.665 1.3a7.1 7.1 0 0 1-1.83.244C3.994 14.02.5 11.172.5 7.03.5 2.849 3.995 0 7.564 0c3.63 0 7.09 2.828 7.09 7.03 0 2.337-1.09 4.236-2.675 5.464.512.767 1.04 1.277 1.773 1.277.802 0 1.125-.62 1.179-1.105h1.043c.061.647-.262 3.334-3.178 3.334-1.767 0-2.7-1.024-3.4-2.224",
+  },
+    {
+    title: "Reddit",
+    href: "https://x.com/codeofschool",
+    path: "M6.167 8a.83.83 0 0 0-.83.83c0 .459.372.84.83.831a.831.831 0 0 0 0-1.661m1.843 3.647c.315 0 1.403-.038 1.976-.611a.23.23 0 0 0 0-.306.213.213 0 0 0-.306 0c-.353.363-1.126.487-1.67.487-.545 0-1.308-.124-1.671-.487a.213.213 0 0 0-.306 0 .213.213 0 0 0 0 .306c.564.563 1.652.61 1.977.61zm.992-2.807c0 .458.373.83.831.83s.83-.381.83-.83a.831.831 0 0 0-1.66 0z M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.828-1.165c-.315 0-.602.124-.812.325-.801-.573-1.9-.945-3.121-.993l.534-2.501 1.738.372a.83.83 0 1 0 .83-.869.83.83 0 0 0-.744.468l-1.938-.41a.2.2 0 0 0-.153.028.2.2 0 0 0-.086.134l-.592 2.788c-1.24.038-2.358.41-3.17.992-.21-.2-.496-.324-.81-.324a1.163 1.163 0 0 0-.478 2.224q-.03.17-.029.353c0 1.795 2.091 3.256 4.669 3.256s4.668-1.451 4.668-3.256c0-.114-.01-.238-.029-.353.401-.181.688-.592.688-1.069 0-.65-.525-1.165-1.165-1.165",
+  },
+   
+    {
+    title: "Substack",
+    href: "https://x.com/codeofschool",
+    path: "M15 3.604H1v1.891h14v-1.89ZM1 7.208V16l7-3.926L15 16V7.208zM15 0H1v1.89h14z",
+  },
+    {
+    title: "Medium",
+    href: "https://x.com/codeofschool",
+    path: "M9.025 8c0 2.485-2.02 4.5-4.513 4.5A4.506 4.506 0 0 1 0 8c0-2.486 2.02-4.5 4.512-4.5A4.506 4.506 0 0 1 9.025 8m4.95 0c0 2.34-1.01 4.236-2.256 4.236S9.463 10.339 9.463 8c0-2.34 1.01-4.236 2.256-4.236S13.975 5.661 13.975 8M16 8c0 2.096-.355 3.795-.794 3.795-.438 0-.793-1.7-.793-3.795 0-2.096.355-3.795.794-3.795.438 0 .793 1.699.793 3.795",
+  },
+    {
+    title: "Stack Overflow",
+    href: "https://x.com/codeofschool",
+    path: "M12.412 14.572V10.29h1.428V16H1v-5.71h1.428v4.282z M3.857 13.145h7.137v-1.428H3.857zM10.254 0 9.108.852l4.26 5.727 1.146-.852zm-3.54 3.377 5.484 4.567.913-1.097L7.627 2.28l-.914 1.097zM4.922 6.55l6.47 3.013.603-1.294-6.47-3.013zm-.925 3.344 6.985 1.469.294-1.398-6.985-1.468z",
+  },
+  
 ];
 
 const CERT_LOGOS = [
@@ -111,9 +143,9 @@ function ContactRow({ icon, children }) {
 
 function ColumnHeading({ children }) {
   return (
-    <h3 className="tw-relative tw-mb-5 tw-border-b tw-border-white/[0.07] tw-pb-2.5 tw-text-[15px] tw-font-bold tw-uppercase tw-tracking-[2px] tw-text-white after:tw-absolute after:-tw-bottom-px after:tw-left-0 after:tw-h-0.5 after:tw-w-8 after:tw-rounded-sm after:tw-bg-[#ff933a]">
+    <h2 className="tw-relative tw-mb-5 tw-border-b tw-border-white/[0.07] tw-pb-2.5 tw-text-[15px] tw-font-bold tw-uppercase tw-tracking-[2px] tw-text-white after:tw-absolute after:-tw-bottom-px after:tw-left-0 after:tw-h-0.5 after:tw-w-8 after:tw-rounded-sm after:tw-bg-[#ff933a]">
       {children}
-    </h3>
+    </h2>
   );
 }
 
@@ -144,18 +176,27 @@ export default function Footer() {
         <div aria-hidden="true" className="tw-pointer-events-none tw-absolute -tw-right-20 tw-bottom-0 tw-h-[300px] tw-w-[300px] tw-rounded-full tw-bg-[radial-gradient(circle,rgba(255,107,26,0.18)_0%,transparent_70%)]" />
 
         {/* Main grid */}
-        <div className="tw-relative tw-z-[1] tw-mx-auto tw-grid tw-max-w-[1320px] tw-grid-cols-1 tw-gap-8 tw-px-4 tw-pb-8 tw-pt-10 md:tw-grid-cols-2 md:tw-gap-y-10 md:tw-px-8 lg:tw-grid-cols-[1.4fr_1fr_1.5fr_1.3fr] lg:tw-gap-0 lg:tw-px-12 lg:tw-pb-12 lg:tw-pt-16">
+        <div className="tw-relative tw-z-[1] tw-mx-auto tw-grid tw-max-w-[1320px] tw-grid-cols-1 tw-gap-8 tw-px-4 tw-pb-8 tw-pt-10 md:tw-grid-cols-2 md:tw-gap-y-10 md:tw-px-8 lg:tw-grid-cols-[1.4fr_1fr_1.5fr_1.3fr] lg:tw-gap-0 lg:tw-px-6 lg:tw-pb-6 lg:tw-pt-8">
           {/* Brand */}
-          <div className="lg:tw-pr-4">
-            <Link to="/" className="tw-my-5 tw-flex tw-justify-center md:tw-justify-start">
-              <img src="/img/g2.png" alt="Code of School Logo" className="tw-h-[50px] tw-w-[180px] tw-object-contain tw-object-left tw-brightness-105 md:tw-h-[70px] md:tw-w-[220px]" />
+
+
+          <div className="tw-p-1 tw-text-left">
+            <Link to="/" className="tw-my-5 tw-flex tw-justify-start">
+              <img
+                src="/img/g2.png"
+                alt="Code of School Logo"
+                className="tw-h-[50px] tw-w-[180px] tw-object-contain tw-object-left tw-brightness-105 md:tw-h-[70px] md:tw-w-[220px]"
+              />
             </Link>
-            <p className={`tw-max-w-[290px] tw-text-sm tw-leading-[1.85] max-md:tw-max-w-none max-md:tw-p-2.5 ${textMuted}`}>
+            <p className={`tw-max-w-[290px] tw-text-sm tw-leading-[1.85] max-md:tw-max-w-none ${textMuted}`}>
               Code of School empowers future tech innovators through hands-on training in coding, data science, AI, and full-stack development. Our practical, industry-driven curriculum ensures students gain job-ready skills and real-world project experience.
             </p>
-            <div className="tw-flex tw-items-center tw-gap-2.5 tw-py-2.5">
+            <div className="tw-flex tw-items-center tw-justify-start tw-gap-2.5 tw-py-2.5">
               {CERT_LOGOS.map((logo, i) => (
-                <div key={i} className="tw-flex tw-h-[70px] tw-w-[70px] tw-items-center tw-justify-center tw-rounded-[15px] tw-bg-white tw-shadow-[0_4px_10px_rgba(0,0,0,0.2)] tw-transition-transform hover:-tw-translate-y-1.5">
+                <div
+                  key={i}
+                  className="tw-flex tw-h-[70px] tw-w-[70px] tw-items-center tw-justify-center tw-rounded-[15px] tw-bg-white tw-shadow-[0_4px_10px_rgba(0,0,0,0.2)] tw-transition-transform hover:-tw-translate-y-1.5"
+                >
                   <img src={logo.src} alt={logo.alt} className="tw-h-auto tw-w-full" />
                 </div>
               ))}
@@ -164,101 +205,125 @@ export default function Footer() {
           </div>
 
           {/* Quick links */}
-          <div className="tw-relative lg:tw-px-4 lg:before:tw-absolute lg:before:tw-bottom-[10%] lg:before:tw-left-0 lg:before:tw-top-[10%] lg:before:tw-w-px lg:before:tw-bg-gradient-to-b lg:before:tw-from-transparent lg:before:tw-via-white/[0.07] lg:before:tw-to-transparent lg:before:tw-content-['']">
-            <ColumnHeading>Quick Links</ColumnHeading>
-            <ul className="tw-m-0 tw-flex tw-list-none tw-flex-col tw-gap-0.5 tw-p-0">
-              {QUICK_LINKS.map((l) => (
-                <li key={l.label}><FooterLink to={l.to}>{l.label}</FooterLink></li>
-              ))}
-              <li className="tw-mb-2 tw-mt-4 tw-text-[13px] tw-font-bold tw-uppercase tw-tracking-[1.5px] tw-text-white/30">Legal &amp; Info</li>
-              {LEGAL_LINKS.map((l) => (
-                <li key={l.label}><FooterLink to={l.to}>{l.label}</FooterLink></li>
-              ))}
-            </ul>
-          </div>
+          <div className="tw-relative tw-p-4 tw-text-left lg:before:tw-absolute lg:before:tw-bottom-[10%] lg:before:tw-left-0 lg:before:tw-top-[10%] lg:before:tw-w-px lg:before:tw-bg-gradient-to-b lg:before:tw-from-transparent lg:before:tw-via-white/[0.07] lg:before:tw-to-transparent lg:before:tw-content-['']">
+  <ColumnHeading>Quick Links</ColumnHeading>
+  <ul className="tw-m-0 tw-flex tw-list-none tw-flex-col tw-items-start tw-gap-0.5 tw-p-0">
+    {QUICK_LINKS.map((l) => (
+      <li key={l.label}><FooterLink to={l.to}>{l.label}</FooterLink></li>
+    ))}
+    <li className="tw-mb-2 tw-mt-4 tw-text-[13px] tw-font-bold tw-uppercase tw-tracking-[1.5px] tw-text-white/30">
+      Legal &amp; Info
+    </li>
+    {LEGAL_LINKS.map((l) => (
+      <li key={l.label}><FooterLink to={l.to}>{l.label}</FooterLink></li>
+    ))}
+  </ul>
+</div>
 
           {/* Offices */}
-          <div className="tw-relative lg:tw-px-4 lg:before:tw-absolute lg:before:tw-bottom-[10%] lg:before:tw-left-0 lg:before:tw-top-[10%] lg:before:tw-w-px lg:before:tw-bg-gradient-to-b lg:before:tw-from-transparent lg:before:tw-via-white/[0.07] lg:before:tw-to-transparent lg:before:tw-content-['']">
-            <ColumnHeading>Connect With Us</ColumnHeading>
-            {OFFICES.map((o) => (
-              <div key={o.label}>
-                <ContactRow icon={<PinIcon />}>
-                  <a href={o.map} target="_blank" rel="noopener noreferrer" className={`tw-text-[13.5px] tw-leading-[1.75] tw-no-underline tw-transition-colors hover:tw-text-[#f69415] ${textMuted}`}>
-                    <b className="tw-font-semibold tw-text-[#f69415]">{o.label}</b> {o.address}
-                  </a>
-                </ContactRow>
-                <ContactRow icon={<PhoneIcon />}>
-                  <ul className="tw-m-0 tw-my-1.5 tw-flex tw-list-none tw-gap-2.5 tw-p-0">
-                    {o.phones.map((p, i) => (
-                      <li key={p}>
-                        <a href={`tel:${p}`} className={`tw-text-sm tw-no-underline tw-transition-colors hover:tw-text-[#f39b05] ${textMuted}`}>
-                          +91 {p.slice(0, 5)}-{p.slice(5)}{i < o.phones.length - 1 ? " ," : ""}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </ContactRow>
-              </div>
-            ))}
-          </div>
+          <div className="tw-relative tw-p-4 tw-text-left lg:before:tw-absolute lg:before:tw-bottom-[10%] lg:before:tw-left-0 lg:before:tw-top-[10%] lg:before:tw-w-px lg:before:tw-bg-gradient-to-b lg:before:tw-from-transparent lg:before:tw-via-white/[0.07] lg:before:tw-to-transparent lg:before:tw-content-['']">
+  <ColumnHeading>Connect With Us</ColumnHeading>
+  {OFFICES.map((o) => (
+    <div key={o.label}>
+      <ContactRow icon={<PinIcon />}>
+        <a
+          href={o.map}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`tw-text-[13.5px] tw-leading-[1.75] tw-no-underline tw-transition-colors hover:tw-text-[#f69415] ${textMuted}`}
+        >
+          <b className="tw-font-semibold tw-text-[#f69415]">{o.label}</b> {o.address}
+        </a>
+      </ContactRow>
+      <ContactRow icon={<PhoneIcon />}>
+        <ul className="tw-m-0 tw-my-1.5 tw-flex tw-list-none tw-justify-start tw-gap-2.5 tw-p-0">
+          {o.phones.map((p, i) => (
+            <li key={p}>
+              <a
+                href={`tel:${p}`}
+                className={`tw-text-sm tw-no-underline tw-transition-colors hover:tw-text-[#f39b05] ${textMuted}`}
+              >
+                +91 {p.slice(0, 5)}-{p.slice(5)}
+                {i < o.phones.length - 1 ? " ," : ""}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </ContactRow>
+    </div>
+  ))}
+</div>
 
           {/* Get in touch */}
-          <div className="tw-relative lg:tw-pl-4 lg:before:tw-absolute lg:before:tw-bottom-[10%] lg:before:tw-left-0 lg:before:tw-top-[10%] lg:before:tw-w-px lg:before:tw-bg-gradient-to-b lg:before:tw-from-transparent lg:before:tw-via-white/[0.07] lg:before:tw-to-transparent lg:before:tw-content-['']">
-            <ColumnHeading>Get in Touch</ColumnHeading>
-            <img src="/img/new-map.jpeg" alt="Code of School location map" className="tw-mt-4 tw-w-full tw-rounded-lg" />
-            <ContactRow icon={<PhoneIcon />}>
-              <a href={`tel:${MAIN_PHONE}`} className={`tw-my-1.5 tw-block tw-text-sm tw-no-underline hover:tw-text-[#f39b05] ${textMuted}`}>+91 9977-723-584</a>
-            </ContactRow>
-            <ContactRow icon={<MailIcon />}>
-              <a href="mailto:thecodeofschool@gmail.com" className={`tw-my-1.5 tw-block tw-break-all tw-text-sm tw-no-underline hover:tw-text-[#f39b05] ${textMuted}`}>
-                thecodeofschool@gmail.com
-              </a>
-            </ContactRow>
-            <ContactRow icon={<ClockIcon />}>
-              <ul className={`tw-m-0 tw-my-1.5 tw-list-none tw-p-0 tw-text-[12.5px] tw-leading-[1.7] ${textMuted}`}>
-                <li><b>Office Time : </b>Mon–Sat&nbsp; 10:00 AM – 8:00 PM</li>
-                <li>Sunday&nbsp;&nbsp;Closed</li>
-              </ul>
-            </ContactRow>
-            <div className="tw-flex tw-flex-wrap tw-gap-2 tw-px-5 tw-pt-2">
-              {SOCIALS.map((s) => (
-                <a
-                  key={s.title}
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  title={s.title}
-                  aria-label={s.title}
-                  className="tw-flex tw-h-[34px] tw-w-[34px] tw-items-center tw-justify-center tw-rounded-lg tw-border tw-border-white/[0.07] tw-bg-[#0e0e14] tw-text-white/95 tw-transition-all hover:-tw-translate-y-0.5 hover:tw-border-[#ff933a] hover:tw-text-[#ff933a] hover:tw-shadow-[0_6px_20px_rgba(255,107,26,0.18)] md:tw-h-[38px] md:tw-w-[38px] md:tw-rounded-[10px]"
-                >
-                  <svg width="17" height="17" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d={s.path} /></svg>
-                </a>
-              ))}
-            </div>
-          </div>
+          <div className="tw-relative tw-p-4 tw-text-left lg:before:tw-absolute lg:before:tw-bottom-[10%] lg:before:tw-left-0 lg:before:tw-top-[10%] lg:before:tw-w-px lg:before:tw-bg-gradient-to-b lg:before:tw-from-transparent lg:before:tw-via-white/[0.07] lg:before:tw-to-transparent lg:before:tw-content-['']">
+  <ColumnHeading>Get in Touch</ColumnHeading>
+  <img src="/img/new-map.jpeg" alt="Code of School location map" className="tw-mt-4 tw-w-full tw-rounded-lg" />
+  <ContactRow icon={<PhoneIcon />}>
+    <a href={`tel:${MAIN_PHONE}`} className={`tw-my-1.5 tw-block tw-text-sm tw-no-underline hover:tw-text-[#f39b05] ${textMuted}`}>
+      +91 9977-723-584
+    </a>
+  </ContactRow>
+  <ContactRow icon={<MailIcon />}>
+    <a href="mailto:thecodeofschool@gmail.com" className={`tw-my-1.5 tw-block tw-break-all tw-text-sm tw-no-underline hover:tw-text-[#f39b05] ${textMuted}`}>
+      thecodeofschool@gmail.com
+    </a>
+  </ContactRow>
+  <ContactRow icon={<ClockIcon />}>
+    <ul className={`tw-m-0 tw-my-1.5 tw-list-none tw-p-0 tw-text-[12.5px] tw-leading-[1.7] ${textMuted}`}>
+      <li><b>Office Time : </b>Mon–Sat&nbsp; 10:00 AM – 8:00 PM</li>
+      <li>Sunday&nbsp;&nbsp;Closed</li>
+    </ul>
+  </ContactRow>
+  <div className="tw-flex tw-flex-wrap tw-justify-start tw-gap-2 tw-pt-2">
+    {SOCIALS.map((s) => (
+      <a
+        key={s.title}
+        href={s.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        title={s.title}
+        aria-label={s.title}
+        className="tw-flex tw-h-[34px] tw-w-[34px] tw-items-center tw-justify-center tw-rounded-lg tw-border tw-border-white/[0.07] tw-bg-[#0e0e14] tw-text-white/95 tw-transition-all hover:-tw-translate-y-0.5 hover:tw-border-[#ff933a] hover:tw-text-[#ff933a] hover:tw-shadow-[0_6px_20px_rgba(255,107,26,0.18)] md:tw-h-[38px] md:tw-w-[38px] md:tw-rounded-[10px]"
+      >
+        <svg width="17" height="17" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d={s.path} /></svg>
+      </a>
+    ))}
+  </div>
+</div>
         </div>
 
         {/* Courses band */}
-        <div className="tw-relative tw-z-[1] tw-mx-auto tw-max-w-[1320px] tw-border-y tw-border-white/[0.07] tw-px-5 tw-py-6 md:tw-px-12">
-          <h4 className="tw-mb-2.5 tw-text-base tw-font-semibold tw-uppercase tw-tracking-[2px] tw-text-[#f69415]">Courses We Offer</h4>
-          <div className="tw-flex tw-flex-wrap">
+
+        <div className="tw-relative tw-z-[1] tw-mx-auto tw-max-w-[1320px] tw-border-y tw-border-white/[0.07] tw-p-4 tw-text-left">
+          <h4 className="tw-mb-2.5 tw-text-base tw-font-semibold tw-uppercase tw-tracking-[2px] tw-text-[#f69415]">
+            Courses We Offer
+          </h4>
+          <div className="tw-flex tw-flex-wrap tw-justify-start">
             {footerCourses.map((c, i) => (
-              <Link key={c.name} to={c.to} className="tw-my-1 tw-mr-1 tw-text-[13.5px] tw-leading-[1.7] tw-text-white tw-no-underline tw-transition-colors hover:tw-text-[#f69415]">
-                {c.name}{i < footerCourses.length - 1 ? " |" : ""}
+              <Link
+                key={c.name}
+                to={c.to}
+                className="tw-my-1 tw-mr-1 tw-text-[13.5px] tw-leading-[1.7] tw-text-white tw-no-underline tw-transition-colors hover:tw-text-[#f69415]"
+              >
+                {c.name}
+                {i < footerCourses.length - 1 ? " |" : ""}
               </Link>
             ))}
           </div>
         </div>
 
         {/* Cities */}
-        <div className="tw-relative tw-z-[1] tw-mx-auto tw-max-w-[1320px] tw-px-4 tw-py-6 md:tw-px-12">
+
+        <div className="tw-relative tw-z-[1] tw-mx-auto tw-max-w-[1320px] tw-p-4 tw-text-left">
           <h4 className="tw-mb-2.5 tw-text-[15px] tw-font-bold tw-uppercase tw-tracking-[1.5px] tw-text-[#f69415]">
             Join our courses online, designed for your city
           </h4>
-          <p className="tw-flex tw-flex-wrap tw-gap-x-1.5 tw-text-[13.5px] tw-leading-[1.9] tw-text-white">
+          <p className="tw-flex tw-flex-wrap tw-justify-start tw-gap-x-1.5 tw-text-[13.5px] tw-leading-[1.9] tw-text-white">
             {cities.map((c, i) => (
               <span key={c.name}>
-                <Link to={c.to} className="tw-text-white tw-no-underline hover:tw-text-[#f69415]">{c.name}</Link>
+                <Link to={c.to} className="tw-text-white tw-no-underline hover:tw-text-[#f69415]">
+                  {c.name}
+                </Link>
                 {i < cities.length - 1 ? " |" : ""}
               </span>
             ))}

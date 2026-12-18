@@ -6,6 +6,7 @@ const NAV_LINKS = [
   { label: "Home", to: "/" },
   { label: "About Us", to: "/about-us.html" },
   { label: "Our Placements", to: "/placement.html" },
+    { label: "Blog", to: "/blog" },
   { label: "Contact Us", to: "/contact-us.html" },
 ];
 
@@ -136,7 +137,7 @@ export default function Header() {
       </header>
 
       {/* Spacer so page content doesn't hide under the fixed header */}
-      <div aria-hidden="true" className="tw-h-[60px] sm:tw-h-[70px] md:tw-h-20 lg:tw-h-[100px]" />
+      {/* <div aria-hidden="true" className="tw-h-[1px] sm:tw-h-[70px] md:tw-h-20 lg:tw-h-[100px]" /> */}
 
       {/* Desktop courses dropdown */}
       {dropdownOpen && (

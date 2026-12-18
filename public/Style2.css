@@ -1102,11 +1102,12 @@
      }
 
      .faq-container {
-         padding: 25px;
+        margin: 10px 0px;
+         padding: 6px;
      }
 
      .faq-container h2 {
-         font-size: 28px;
+         font-size: 24px;
      }
 
      .faq-container summary {

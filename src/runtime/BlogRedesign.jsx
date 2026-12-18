@@ -99,8 +99,10 @@ export function PostCard({ post, label, big = false }) {
   );
 }
 
-/* "Other articles" list for the article sidebar */
-export function RelatedArticles({ category, slug }) {
+
+const prettyCategory = (c = "") => c.replace(/-/g, " ").replace(/\b\w/g, (m) => m.toUpperCase());
+
+export function RelatedArticles({ category, slug, labelFor = prettyCategory }) {
   const [items, setItems] = useState([]);
 
   useEffect(() => {
@@ -108,29 +110,37 @@ export function RelatedArticles({ category, slug }) {
     let active = true;
     supabase
       .from("blog_posts")
-      .select("id, slug, title, cover_image_url, published_at")
+      .select("id, slug, title, category, cover_image_url, published_at")
       .eq("status", "published")
       .eq("category", category)
       .neq("slug", slug)
       .order("published_at", { ascending: false })
-      .limit(4)
+      .limit(3)
       .then(({ data }) => active && setItems(data || []));
     return () => { active = false; };
   }, [category, slug]);
 
   if (!items.length) return null;
   return (
-    <nav className="jm-related" aria-label="Other articles">
-      <h6>Other articles</h6>
-      {items.map((post) => (
-        <Link key={post.id} to={`/blogs/posts/${post.slug}`}>
-          {post.cover_image_url ? <img src={post.cover_image_url} alt="" loading="lazy" /> : <i />}
-          <span>
-             {post.title}
-            <small>{new Date(post.published_at).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}</small> 
-          </span>
-        </Link>
-      ))}
-    </nav>
+    <section className="jmx-more" aria-label="Other articles">
+      <h2 className="jmx-title">Other articles</h2>
+      <div className="jmx-panel">
+        {items.map((post) => (
+          <Link className="jmx-card" to={postHref(post)} key={post.id}>
+            <div className="jmx-card__img">
+              {post.cover_image_url ? (
+                <img src={post.cover_image_url} alt="" loading="lazy" />
+              ) : (
+                <div className="jm-cover-fallback" aria-hidden="true">{post.title}</div>
+              )}
+            </div>
+            <div className="jmx-card__body">
+              <h3 className="jmx-card__title">{post.title}</h3>
+              <span className="jmx-chip">{labelFor(post.category)}</span>
+            </div>
+          </Link>
+        ))}
+      </div>
+    </section>
   );
 }

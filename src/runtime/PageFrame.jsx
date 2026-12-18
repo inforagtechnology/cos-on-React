@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, useLocation } from "react-router-dom";
 import { SiteFooter } from "./SiteChrome.jsx";
+import Footer from "../components/layout/Footer.jsx";
 import { acquireStyles } from "./styles.js";
 import { runScripts } from "./scripts.js";
 
@@ -58,6 +59,7 @@ export default function PageFrame({
         <div className="blog-page-frame">
           {children}
           <SiteFooter className="blog-page-shared-footer" />
+          <Footer/>
         </div>
       ) : ready ? children : null}
       {ready && <SitewideLoginLinks />}
@@ -102,6 +104,8 @@ function SitewideLoginLinks() {
     )
   );
 }
+
+
 
 function BlogNavigationLinks() {
   const [targets, setTargets] = useState([]);

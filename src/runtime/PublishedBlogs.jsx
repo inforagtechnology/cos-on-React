@@ -534,14 +534,12 @@ import "./published-article.css";
 import { FeaturedSlider, CategoryPanel, PostCard, RelatedArticles } from "./BlogRedesign.jsx";
 const BLOG_PAGE_STYLES = [
   { href: "/blogs/Blog-main.css" },
-  { href: "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" },
   { href: "/header-footer.css" },
 ];
 
 const BLOG_POSTS_PER_PAGE = 9;
 
 const BLOG_ARTICLE_STYLES = [
-  { href: "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" },
   { href: "/header-footer.css" },
   { href: "/blogs/style.css" },
 ];

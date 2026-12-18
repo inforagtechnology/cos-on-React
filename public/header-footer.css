@@ -1183,7 +1183,7 @@ footer::after {
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: .75rem;
+  gap: .50rem;
   position: relative;
   z-index: 1;
   text-align: center;
@@ -1196,8 +1196,8 @@ footer::after {
 }
 .footer-parttwo a {
   color:white;
-  font-size: 13.5px;
-  font-weight: 600;
+  font-size: 14.5px;
+  font-weight: 400;
   transition: color .18s;
 }
 .footer-parttwo a:hover { color: var(--ft-orange-l); }
