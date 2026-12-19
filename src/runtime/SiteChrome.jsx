@@ -236,7 +236,7 @@ export function SiteFooter({ className = "" }) {
 
         <div className="footer-contact">
           <h3 id="heading-two">Get in Touch</h3>
- <img src="./img/new-map.jpeg" alt="Courses Image" style={{ width: "100%", borderRadius: "8px", marginTop: "1rem" }} />
+             <img src="/img/new-map.jpeg" alt="Map Image" style={{ width: "100%", borderRadius: "8px", marginTop: "1rem" }} />
               {" "}
               <div className="footer-contact-phoneno">
                 <div className="footer-contact-logo">

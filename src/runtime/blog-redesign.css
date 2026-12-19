@@ -61,23 +61,23 @@
 .jm-card--big h3 { font-size: 20px; }
 
 /* ================= ARTICLE ================= */
-.jm-article.jm-article { width: calc(100%); max-width: none; min-height: 100vh; margin: 0 -20px; }
+.jm-article.jm-article { width: calc(100%); max-width: none; min-height: 100vh; margin: 0 0px; }
 .jm-article.jm-article .hero-wrapper { display: block; max-width: 1100px; margin: 10px auto; padding: 40px 20px 0; background: none ; }
 .jm-article.jm-article .hero-left { max-width: 1020px; margin: 0 auto; text-align: center; padding: 0; }
 .jm-article.jm-article .hero-left .meta-info { display: inline-block; background: rgba(238, 237, 232, 0.08); border: 1px solid rgba(252, 211, 77, 0.24); color: var(--jm-highlight); border-radius: 20px;margin-top: 10px; padding: 3px 14px; opacity: 1; }
-.jm-article.jm-article .hero-left h1 { color: var(--jm-ink); font-size: clamp(28px, 4vw, 42px); line-height: 1.15; }
+.jm-article.jm-article .hero-left h1 { color: var(--jm-ink); font-size: clamp(24px, 4vw, 42px); line-height: 1.15; }
 .jm-article.jm-article .hero-left h2, .jm-article.jm-article .hero-left .author-name, .jm-article.jm-article .hero-left .publish-date { color: var(--jm-mute) !important; max-width: 70ch; margin-left: auto; margin-right: auto; }
 .jm-article.jm-article .author-section { justify-content: center; }
 .jm-article.jm-article .hero-right { margin: 28px 0; padding: 22px; background: var(--jm-soft); border-radius: 24px; }
 .jm-article.jm-article .hero-img, .jm-article.jm-article .hero-image-placeholder { width: 100%; border-radius: 16px; box-shadow: none; }
 
 /* body + right sidebar */
-.jm-article.jm-article .bp-content-section { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 48px; max-width: 1100px; margin: 0 auto; padding: 0 20px; align-items: start; }
+.jm-article.jm-article .bp-content-section { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 48px; max-width: 1100px; margin: 0 auto; padding: 0 10px; align-items: start; }
 .jm-article.jm-article .published-article__no-toc { grid-template-columns: minmax(0, 1fr); }
 .jm-article.jm-article .jm-side { grid-column: 2; grid-row: 1; position: sticky; top: 90px; max-height: calc(100vh - 110px); overflow-y: auto; }
 .jm-article.jm-article .bp-article-body { grid-column: 1; grid-row: 1; max-width: 720px; width: 100%; margin: 0 auto; font-family: "Source Serif 4", Georgia, serif; font-size: 19px; line-height: 1.75; color: var(--jm-ink); }
 .jm-article.jm-article .bp-article-body h2 { font-family: Jost, sans-serif; font-size: clamp(24px, 2vw + 14px, 30px); margin: 2.2em 0 .6em; padding-bottom: 0; border-bottom: 0; }
-.jm-article.jm-article .bp-article-body h3 { font-family: Jost, sans-serif; font-size: 22px; }
+.jm-article.jm-article .bp-article-body h3 { font-family: Jost, sans-serif; font-size: 16px; }
 .jm-article.jm-article .bp-article-body a { color: var(--jm-highlight); }
 .jm-article.jm-article .bp-article-body a:hover { color: #fb923c; }
 .jm-article.jm-article .bp-article-body table { background: var(--jm-card); color: var(--jm-ink); border: 1px solid var(--jm-line); border-radius: 12px; font-family: Jost, sans-serif; }
@@ -106,7 +106,7 @@
 @media (max-width: 560px) {
   .jm-panel, .jm-grid { grid-template-columns: 1fr; }
   .jm-card--big { grid-column: auto; }
-  .jm-article.jm-article .bp-article-body { font-size: 18px; }
+  .jm-article.jm-article .bp-article-body { font-size: 11px; }
 }
 @media (prefers-reduced-motion: reduce) { .jm-card { transition: none; } }
 
@@ -125,7 +125,7 @@
 /* ===== Other articles ===== */
 .jm-article .jmx-more {
   --c-ink: #f8fafc; --c-line: rgba(148, 163, 255, 0.2); --c-hi: #fbbf24;
-  box-sizing: border-box; width: 100%; max-width: 1100px; margin: 64px auto 0; padding: 0 20px 70px;
+  box-sizing: border-box; width: 100%; max-width: 1100px; margin: 64px auto 0; padding: 0 5px 70px;
   font-family: Jost, system-ui, sans-serif; color: var(--c-ink);
 }
 .jm-article .jmx-title { font: 700 28px/1.2 Jost, sans-serif; margin: 0 0 18px; padding: 0; border: 0; color: var(--c-ink); }
@@ -158,5 +158,5 @@
   font-size: clamp(15px, 4.6cqw, 21px); } /* grows with card width */
 .jm-article .jmx-chip { align-self: flex-end; margin-top: auto; border: 1px solid rgba(252, 211, 77, 0.3); border-radius: 20px; padding: 2px 12px; font-size: 12px; color: var(--c-hi); background: rgba(252, 211, 77, 0.07); }
 
-@media (max-width: 600px) { .jm-article .jmx-panel { grid-template-columns: 1fr; padding: 14px; } }
+@media (max-width: 600px) { .jm-article .jmx-panel { grid-template-columns: 1fr; padding: 5px; } }
 @media (prefers-reduced-motion: reduce) { .jm-article .jmx-card { transition: none; } }
